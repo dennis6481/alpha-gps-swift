@@ -33,9 +33,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import cameragps.sharednew.generated.resources.Res
 import cameragps.sharednew.generated.resources.guide_accuracy_description
-import cameragps.sharednew.generated.resources.guide_accuracy_step_battery
 import cameragps.sharednew.generated.resources.guide_accuracy_step_precise
-import cameragps.sharednew.generated.resources.guide_accuracy_step_precise_path_android
 import cameragps.sharednew.generated.resources.guide_accuracy_step_precise_path_ios
 import cameragps.sharednew.generated.resources.guide_accuracy_title
 import cameragps.sharednew.generated.resources.guide_intro
@@ -59,13 +57,10 @@ import cameragps.sharednew.generated.resources.guide_repair_step_camera
 import cameragps.sharednew.generated.resources.guide_repair_step_camera_path
 import cameragps.sharednew.generated.resources.guide_repair_step_pair_again
 import cameragps.sharednew.generated.resources.guide_repair_step_phone
-import cameragps.sharednew.generated.resources.guide_repair_step_phone_path_android
 import cameragps.sharednew.generated.resources.guide_repair_step_phone_path_ios
 import cameragps.sharednew.generated.resources.guide_repair_step_sony_app
 import cameragps.sharednew.generated.resources.guide_repair_step_sony_app_path
 import cameragps.sharednew.generated.resources.guide_repair_title
-import com.sasch.cameragps.sharednew.util.KotlinPlatform
-import com.sasch.cameragps.sharednew.util.currentPlatform
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -81,14 +76,9 @@ private data class GuideSection(
     val links: List<Pair<StringResource, String>> = emptyList(),
 )
 
-/**
- * Visual step-by-step guide for the most common issues, shared by both platforms.
- * Each platform wraps it in its own scaffold (see the Android `TroubleshootingScreen`
- * and `IosTroubleshootingScreen`).
- */
+/** Visual step-by-step guide for common troubleshooting flows in the iOS app. */
 @Composable
 fun TroubleshootingGuideContent(innerPadding: PaddingValues) {
-    val isAndroid = currentPlatform == KotlinPlatform.Android
     val sections = listOf(
         GuideSection(
             title = Res.string.guide_location_link_title,
@@ -115,8 +105,7 @@ fun TroubleshootingGuideContent(innerPadding: PaddingValues) {
             steps = listOf(
                 GuideStep(
                     Res.string.guide_repair_step_phone,
-                    if (isAndroid) Res.string.guide_repair_step_phone_path_android
-                    else Res.string.guide_repair_step_phone_path_ios
+                    Res.string.guide_repair_step_phone_path_ios
                 ),
                 GuideStep(
                     Res.string.guide_repair_step_camera,
@@ -146,18 +135,12 @@ fun TroubleshootingGuideContent(innerPadding: PaddingValues) {
         GuideSection(
             title = Res.string.guide_accuracy_title,
             description = Res.string.guide_accuracy_description,
-            steps = buildList {
-                add(
-                    GuideStep(
-                        Res.string.guide_accuracy_step_precise,
-                        if (isAndroid) Res.string.guide_accuracy_step_precise_path_android
-                        else Res.string.guide_accuracy_step_precise_path_ios
-                    )
+            steps = listOf(
+                GuideStep(
+                    Res.string.guide_accuracy_step_precise,
+                    Res.string.guide_accuracy_step_precise_path_ios
                 )
-                if (isAndroid) {
-                    add(GuideStep(Res.string.guide_accuracy_step_battery))
-                }
-            },
+            ),
         ),
     )
 

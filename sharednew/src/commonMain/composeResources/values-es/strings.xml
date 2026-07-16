@@ -12,7 +12,6 @@
     <string name="step1_granted">✓ Concedido</string>
     <string name="step2_title">Paso 2: Acceso a la ubicación en segundo plano</string>
     <string name="step2_desc">Permite la sincronización continua del GPS con tu cámara, incluso cuando la aplicación está en segundo plano o la pantalla está apagada.</string>
-    <string name="step2_android10_warning">Deberá seleccionar Permitir siempre en el siguiente cuadro de diálogo</string>
     <string name="step2_grant">Concede el acceso a la Ubicación en Segundo Plano</string>
     <string name="step2_granted">✓ Concedido</string>
     <string name="view_logs">Ver registros</string>
@@ -61,11 +60,6 @@
     <string name="log_settings">Ajustes de Bitácora</string>
     <string name="log_level">Nivel de Bitácora</string>
     <string name="log_level_description">Nivel de bitácora mínimo para registrar</string>
-    <string name="location_provider_title">Lugar del Proveedor</string>
-    <string name="location_provider_play_services">Google Play Services (recomendado)</string>
-    <string name="location_provider_platform">Plataforma Android (LocationManager)</string>
-    <string name="location_provider_hint">Si los Servicios de Google Play no están disponibles o no funcionan correctamente en tu dispositivo, cambia al proveedor de la plataforma.</string>
-    <string name="location_provider_restart_required">Reinicia la aplicación y apaga la cámara para aplicar este cambio. Si el modo «Siempre activo» está activado, desactívalo antes</string>
     <string name="sentry_settings">Ajustes de informes de errores</string>
     <string name="enable_sentry">Habilitar el informe de errores</string>
     <string name="enable_sentry_description">Envía informes de errores anónimos para ayudar a mejorar la aplicación</string>
@@ -90,10 +84,8 @@
     <string name="the_user_explicitly_declined_the_request">El usuario rechazó la solicitud</string>
     <string name="back">Atrás</string>
     <string name="enable_device">Habilitar dispositivo</string>
-    <string name="enableConstantly">Mantener activo (Siempre activo)</string>
     <string name="single_device_limitation_hint">Actualmente solo es compatible con una cámara. La compatibilidad con varios dispositivos se añadirá en una futura actualización.</string>
     <string name="battery_optimization_title">Optimización de Batería</string>
-    <string name="battery_optimization_message">Para garantizar una sincronización GPS fiable con tu cámara, desactiva la optimización de batería para esta aplicación. De este modo, se evita que el sistema limite la actividad en segundo plano. También puedes optar por ignorar este cuadro de diálogo; es posible que la aplicación funcione correctamente de todos modos. Esto depende en gran medida del fabricante del dispositivo y de la versión de Android.</string>
     <string name="battery_optimization_proceed">Abrir Ajustes</string>
     <string name="battery_optimization_cancel">Cancelar</string>
     <string name="battery_optimization_dont_show">No mostrar de nuevo</string>
@@ -148,7 +140,6 @@
     <string name="continue_label">Continuar</string>
     <string name="cancel">Cancelar</string>
     <string name="enable_auto_start_description">Auto‐inicia la app tras un re‐arranque del dispositivo para configurarlo en los dispositivos Siempre Encendido.</string>
-    <string name="hint_if_issues_after_switching">Nota: Debido a cambios recientes en la aplicación, es posible que deba realizar una acción única si experimenta problemas después de desactivar el modo Siempre Activa. Simplemente desactive y vuelva a activar el dispositivo una vez en esta configuración. Esto solo es necesario una vez después de la actualización de la aplicación; los cambios de modo posteriores funcionarán de inmediato.</string>
     <string name="sentry_consent_title">Ayudar a Mejorar Alpha GPS</string>
     <string name="sentry_consent_allow">Conceder</string>
     <string name="sentry_consent_decline">Declinar</string>
@@ -215,8 +206,6 @@
     <string name="device_icon">Icono del dispositivo</string>
     <string name="show_details">Mostrar detalles</string>
     <string name="device_name_with_address">Nombre: %1$s (%2$s)</string>
-    <string name="android_12_requires_keep_alive">Dispositivo ejecutando Android 11 y posterior debe habilitar el modo keepalive. Toque el dispositivo y habilite el ajuste</string>
-    <string name="always_on_description">Ejecute la app en al primer plano. Útil si la conexión no se puede establecer con seguridad en dispositivos con medidas de ahorro de batería agresiva (p.e., Xiaomi y probablemente más)</string>
     <string name="app_standby_title">En Espera</string>
     <string name="app_standby_content">Esperando que la cámara se conecte</string>
     <string name="is_there_documenation_answer_coffee">Si le gusta la aplicación y desea apoyar el desarrollo, puede comprarme un café ☕️</string>

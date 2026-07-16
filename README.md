@@ -5,11 +5,11 @@
 
 ## What is it?
 
-App for transmitting location data to sony cameras. I was fed up with the official app and found a python script (https://github.com/anoulis/sony_camera_bluetooth_external_gps) that got the protocol right, so I thought let's make a better app.
+App for transmitting location data to Sony cameras. I was fed up with the official app and found a python script (https://github.com/anoulis/sony_camera_bluetooth_external_gps) that got the protocol right, so I thought let's make a better app.
 
 Also big thanks to https://github.com/mlapaglia/AlphaSync which provided insights into how to enable the functionality for devices that use the Sony creators's app instead of Imaging Edge.
 
-It makes use of the companion device manager APIs of Android which *should* provide a reliable way to launch the transmission even when the app is in the background and the screen is off. However, due to limited devices, there might be differences. I have tested Android 10, 12, 13, 15 and 16 up to now, but your mileage may wary
+The current repository targets iOS only. It pairs with supported Sony cameras and transfers GPS coordinates from your iPhone to the camera for live geotagging.
 
 > [!NOTE]
 > I will move and add documentation to the new webpage at https://alphagps.app in the future
@@ -19,17 +19,11 @@ It makes use of the companion device manager APIs of Android which *should* prov
 
 
 <a href="https://apps.apple.com/us/app/alpha-gps-geotagging/id6760982303"><img width="200" alt="Download_on_the_App_Store_Badge_US" src="Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"/></a>
-
-<a href="https://play.google.com/store/apps/details?id=com.saschl.cameragps"><img width="200" alt="GetItOnGooglePlay_Badge_Web_color_English" src="https://github.com/user-attachments/assets/775cb6fc-a297-4208-9249-43291c52d045" /></a>
-
-
-You can also get the APK for Android from the releases and install it directly on your phone. Or use Obtainium and enter the repo URL for a more seamless experience.
   
 
 ## How can I contribute?
-As the project is open source, contributions are welcome! Just check out the repo, open Android Studio and create a Pull Request.
-If you wish to improve the translations, the project is also available on Weblate. Check it
-out [here](https://hosted.weblate.org/engage/alpha-gps/)
+As the project is open source, contributions are welcome. Check out the repo, open the iOS project, and create a Pull Request.
+If you wish to improve the translations, the project is also available on Weblate. Check it out [here](https://hosted.weblate.org/engage/alpha-gps/)
 
 If you want to contribute financially, consider supporting my work via [Buy Me A Coffee](https://buymeacoffee.com/wj8tism4dq)
 
@@ -40,25 +34,22 @@ If you want to contribute financially, consider supporting my work via [Buy Me A
 
 ### Associate the device
 - Make sure you grant the app the needed permissions. Background location is important so that the app runs properly when the phone is not in use.
-- Select Start and follow the instructions. Make sure bluetooth is turned on and the camera is in coupling mode (if it was not coupled before already, then this step is not neccesary). The app should prompt you to bond the device if needed.
+- Select Start and follow the instructions. Make sure Bluetooth is turned on and the camera is in coupling mode (if it was not coupled before already, then this step is not necessary). The app should prompt you to bond the device if needed.
 - After selecting the device, it should appear on the list of associated devices and will start transmitting the location data.
-- When turning off the camera, the transmission will stop. Once android realizes the device is gone, the service will also be destroyed, releasing any resources the app uses.
+- When turning off the camera, the transmission will stop and the app will release any active connection resources.
 - Check the logs if any issues are found and post them here.
 
 ## It doesn't work!
 
-As always with Android, not all devices are created equal. Different manufacturers might implement Android features differently or even produce bugs while doing the customizations. For troubleshooting you can try the following steps.
+For troubleshooting you can try the following steps.
 
 - Turn off the camera - wait one minute - turn it on again
 - Remove the association and try again (tap on the device on the main screen to get to this option)
-- Check if any battery optimizations are active (those shouldn't hurt the app, but one never knows). Also see https://dontkillmyapp.com for instructions
-- Use the "Always On" mode. In the device details screen (accessible by tapping the device name on the main screen), enable the "Always on" toggle. This will start a Foreground Service which will stay active as long as the option is enabled. This might potentially use more battery, but I have optimized it that it more or less idles when the camera is not connected. That means:
-   - No location data will be accessed
-   - No transmission of data is performed
-until the device is connected again (this will happen automatically once the camera is turned on again, no action required from your side!
+- Confirm that Bluetooth and location permissions are still granted in iOS Settings
+- Confirm that Precise Location is enabled if geotag accuracy seems off
 
 ### Still no luck?
- - Feel free to open an issue here on Github and paste the logs if possible (accessible from the main screen by clicking on the icon with the three lines). I will take a look then
+- Feel free to open an issue here on Github and paste the logs if possible (accessible from the main screen by clicking on the icon with the three lines). I will take a look then
 
 ## Which cameras are supported?
 

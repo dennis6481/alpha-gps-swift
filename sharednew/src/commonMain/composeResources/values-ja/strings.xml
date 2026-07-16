@@ -11,7 +11,6 @@
     <string name="step1_granted">許可済み</string>
     <string name="step2_title">ステップ2: バックグランドで位置情報を取得</string>
     <string name="step2_desc">スクリーンがオフの状態または、バックグランドで起動しているとき、GPSとカメラの同期を許可してください。</string>
-    <string name="step2_android10_warning">次のダイアログで「常に許可」を選択する必要があります</string>
     <string name="step2_grant">バックグランドでの位置情報を許可してください</string>
     <string name="step2_granted">許可済み</string>
     <string name="view_logs">ログを参照</string>
@@ -51,8 +50,6 @@
     <string name="help_close_description">閉じる</string>
     <string name="help_about_title">Alpha GPSについて</string>
     <string name="log_level">ログレベル</string>
-    <string name="location_provider_title">位置情報プロバイダー</string>
-    <string name="location_provider_play_services">Google Play サービス(推奨)</string>
     <string name="welcome_get_started_button">はじめよう</string>
     <string name="welcome_settings_note">あとでメインメニューの設定からそれらを許可することができる</string>
     <string name="enable_sentry">エラーレポートを有効にする</string>

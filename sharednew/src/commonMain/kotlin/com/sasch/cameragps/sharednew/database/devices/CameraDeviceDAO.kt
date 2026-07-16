@@ -21,20 +21,11 @@ interface CameraDeviceDAO {
     @Query("UPDATE camera_devices SET deviceEnabled = :enabled WHERE mac = UPPER(:deviceId)")
     suspend fun setDeviceEnabled(deviceId: String, enabled: Boolean)
 
-    @Query("SELECT alwaysOnEnabled FROM camera_devices WHERE mac = UPPER(:address)")
-    suspend fun isDeviceAlwaysOnEnabled(address: String): Boolean
-
-    @Query("UPDATE camera_devices SET alwaysOnEnabled = :enabled WHERE mac = UPPER(:deviceId)")
-    suspend fun setAlwaysOnEnabled(deviceId: String, enabled: Boolean)
-
     @Query("SELECT deviceEnabled FROM camera_devices WHERE mac = UPPER(:address)")
     suspend fun isDeviceEnabled(address: String): Boolean
 
     @Query("SELECT deviceEnabled FROM camera_devices WHERE mac = UPPER(:address)")
     suspend fun findDeviceEnabled(address: String): Boolean?
-
-    @Query("SELECT count(1) FROM camera_devices WHERE alwaysOnEnabled = 1")
-    suspend fun getAlwaysOnEnabledDeviceCount(): Int
 
     @Query("UPDATE camera_devices SET remoteControlEnabled = :enabled WHERE mac = UPPER(:deviceId)")
     suspend fun setRemoteControlEnabled(deviceId: String, enabled: Boolean): Int
@@ -42,4 +33,3 @@ interface CameraDeviceDAO {
     @Query("SELECT remoteControlEnabled FROM camera_devices WHERE mac = UPPER(:address)")
     suspend fun isRemoteControlEnabled(address: String): Boolean
 }
-

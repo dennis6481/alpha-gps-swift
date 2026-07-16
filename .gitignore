@@ -1,18 +1,11 @@
 *.iml
 .gradle
-/local.properties
 .idea/
 .DS_Store
 /build
 /release
-/captures
-.externalNativeBuild
-.cxx
-local.properties
-*.aab
-*.apk
 .kotlin
-shared/build
+sharednew/build
 
 # Sentry Config File
 sentry.properties

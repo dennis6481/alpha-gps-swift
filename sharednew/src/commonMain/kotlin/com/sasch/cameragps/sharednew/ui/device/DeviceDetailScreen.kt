@@ -17,19 +17,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import cameragps.sharednew.generated.resources.Res
-import cameragps.sharednew.generated.resources.always_on_description
-import cameragps.sharednew.generated.resources.enableConstantly
 import cameragps.sharednew.generated.resources.enable_device
 import cameragps.sharednew.generated.resources.enable_remote_control
-import cameragps.sharednew.generated.resources.hint_if_issues_after_switching
 import cameragps.sharednew.generated.resources.remote_control_hint
-import com.sasch.cameragps.sharednew.util.KotlinPlatform
-import com.sasch.cameragps.sharednew.util.currentPlatform
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Shared device detail content that displays toggle rows for device settings.
- * Platform hosts wrap this with their own scaffold/toolbar.
+ * Shared device detail content for the iOS shell.
  */
 @Composable
 fun DeviceDetailContent(
@@ -61,7 +55,7 @@ fun DeviceDetailContent(
             DeviceToggleRow(
                 title = stringResource(Res.string.enable_device),
                 checked = state.isDeviceEnabled,
-                enabled = !state.isAlwaysOnEnabled && state.buttonEnabled,
+                enabled = true,
                 onCheckedChange = { enabled ->
                     viewModel.setDeviceEnabled(enabled, deviceId)
                     onDeviceEnabledChanged?.invoke(enabled)
@@ -69,27 +63,11 @@ fun DeviceDetailContent(
             )
         }
 
-
-        if (currentPlatform == KotlinPlatform.Android) {
-
-
-            item {
-                DeviceToggleRow(
-                    title = stringResource(Res.string.enableConstantly),
-                    checked = state.isAlwaysOnEnabled,
-                    enabled = state.isDeviceEnabled && state.buttonEnabled,
-                    onCheckedChange = { enabled ->
-                        viewModel.setAlwaysOnEnabled(enabled, deviceId)
-                    },
-                )
-            }
-        }
-
         item {
             DeviceToggleRow(
                 title = stringResource(Res.string.enable_remote_control),
                 checked = state.isRemoteControlEnabled,
-                enabled = state.isDeviceEnabled && state.buttonEnabled,
+                enabled = state.isDeviceEnabled,
                 onCheckedChange = { enabled ->
                     viewModel.setRemoteControlStatus(enabled, deviceId)
                 },
@@ -102,24 +80,6 @@ fun DeviceDetailContent(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-        }
-
-        if (currentPlatform == KotlinPlatform.Android) {
-            item {
-                Text(
-                    text = stringResource(Res.string.always_on_description),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-
-            item {
-                Text(
-                    text = stringResource(Res.string.hint_if_issues_after_switching),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
         }
     }
 }
@@ -148,6 +108,4 @@ private fun DeviceToggleRow(
         )
     }
 }
-
-
 

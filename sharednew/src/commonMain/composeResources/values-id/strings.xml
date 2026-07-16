@@ -12,7 +12,6 @@
     <string name="step1_granted">✓ Diberikan</string>
     <string name="step2_title">Langkah 2: Akses Lokasi Latar Belakang</string>
     <string name="step2_desc">Memungkinkan sinkronisasi GPS berkelanjutan ke kamera Anda bahkan saat aplikasi berjalan di latar belakang atau layar mati.</string>
-    <string name="step2_android10_warning">Anda perlu memilih Izinkan setiap saat di dialog berikutnya</string>
     <string name="step2_grant">Berikan Akses Lokasi Latar Belakang</string>
     <string name="step2_granted">✓ Diberikan</string>
     <string name="view_logs">Lihat log</string>
@@ -63,11 +62,6 @@
     <string name="log_settings">Pengaturan Log</string>
     <string name="log_level">Tingkat Log</string>
     <string name="log_level_description">Tingkat log minimum untuk dicatat</string>
-    <string name="location_provider_title">Penyedia Lokasi</string>
-    <string name="location_provider_play_services">Google Play Services (disarankan)</string>
-    <string name="location_provider_platform">Platform Android (LocationManager)</string>
-    <string name="location_provider_hint">Jika Google Play Services tidak ada atau tidak dapat diandalkan di perangkat Anda, beralihlah ke penyedia platform.</string>
-    <string name="location_provider_restart_required">Mulai ulang aplikasi dan matikan kamera untuk menerapkan perubahan ini. Jika mode selalu aktif aktif, matikan terlebih dahulu</string>
     <string name="sentry_settings">Pengaturan Pelaporan Kesalahan</string>
     <string name="enable_sentry">Aktifkan Pelaporan Kesalahan</string>
     <string name="enable_sentry_description">Kirim laporan crash anonim untuk membantu meningkatkan aplikasi</string>
@@ -105,7 +99,6 @@
     <string name="the_user_explicitly_declined_the_request">Pengguna menolak permintaan</string>
     <string name="back">Kembali</string>
     <string name="enable_device">Aktifkan perangkat</string>
-    <string name="enableConstantly">Tetap aktif (Selalu Aktif)</string>
     <string name="battery_optimization_settings_title">Pengaturan Baterai &amp; Latar Belakang</string>
     <string name="battery_optimization_settings_short"><![CDATA[Sesuaikan pengaturan ini jika aplikasi tidak berfungsi dengan andal di latar belakang. <b>Catatan: ini tidak akan mengubah perilaku aplikasi itu sendiri, hanya berusaha mencegah dihentikan oleh OS. Gunakan hanya jika Anda mengalami masalah.</b>]]></string>
     <string name="battery_optimization_settings_description">Beberapa produsen memerlukan izin tambahan untuk aktivitas latar belakang. Jika opsi pertama tidak berfungsi, silakan ketuk tombol Buka Pengaturan. Arahkan ke bagian Baterai/Daya dan coba kecualikan Aplikasi dari optimasi apa pun.</string>
@@ -121,8 +114,6 @@
     <string name="_2_go_to_camera_settings_and_enable_bluetooth_pairing_mode">2. Buka pengaturan kamera dan aktifkan mode Bluetooth/Pemasangan</string>
     <string name="_3_make_sure_the_camera_is_discoverable">3. Pastikan kamera dapat ditemukan</string>
     <string name="once_your_camera_is_ready_tap_continue_to_start_pairing">\nSetelah kamera Anda siap, ketuk \'Lanjutkan\' untuk memulai pemasangan.</string>
-    <string name="android_12_requires_keep_alive">Perangkat yang menjalankan Android 11 ke bawah harus mengaktifkan mode keepalive. Ketuk perangkat dan aktifkan pengaturan</string>
-    <string name="always_on_description">Menjalankan aplikasi di latar depan. Berguna jika koneksi tidak dapat dibuat dengan andal pada perangkat dengan langkah penghematan baterai agresif (misalnya Xiaomi dan mungkin lainnya)</string>
     <string name="quick_start_feature_title">Mulai Cepat</string>
     <string name="quick_start_feature_description">Pada layar berikutnya, ikuti instruksi untuk memasangkan kamera Anda. Setelah pemasangan selesai, aplikasi akan secara otomatis terhubung ke kamera Anda dan mulai mengirimkan data lokasi. Jika tidak langsung berjalan, coba nyalakan ulang kamera Anda.</string>
     <string name="always_on_quickstart">Mode Selalu Aktif</string>
@@ -157,7 +148,6 @@
     <string name="continue_label">Lanjutkan</string>
     <string name="cancel">Batal</string>
     <string name="enable_auto_start_description">Secara otomatis memulai aplikasi setelah perangkat reboot untuk perangkat Selalu Aktif yang dikonfigurasi.</string>
-    <string name="hint_if_issues_after_switching">Catatan: Karena perubahan terbaru pada aplikasi, Anda mungkin perlu melakukan tindakan sekali jika mengalami masalah setelah menonaktifkan mode Selalu Aktif. Cukup nonaktifkan dan aktifkan kembali perangkat sekali di pengaturan ini. Hal ini hanya diperlukan sekali setelah pembaruan aplikasi – perubahan mode berikutnya akan langsung berfungsi.</string>
     <string name="sentry_consent_title">Bantu Tingkatkan Alpha GPS</string>
     <string name="sentry_consent_message">Apakah Anda ingin membantu kami meningkatkan aplikasi dengan mengirimkan laporan crash anonim dan log kesalahan? Informasi ini membantu kami mengidentifikasi dan memperbaiki masalah. Tidak ada data pribadi atau informasi lokasi yang dikirimkan. Anda dapat mengubah pengaturan ini nanti di pengaturan aplikasi.</string>
     <string name="sentry_consent_allow">Izinkan</string>

@@ -2,10 +2,8 @@ package com.sasch.cameragps.sharednew.ui.device
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import kotlin.time.Duration.Companion.seconds
 
 class DeviceDetailViewModel(
     dataSource: DeviceDetailDataSource,
@@ -34,23 +32,4 @@ class DeviceDetailViewModel(
             serviceActions.setRemoteControlMonitoring(normalizedDevice, enabled)
         }
     }
-
-    fun setAlwaysOnEnabled(enabled: Boolean, deviceAddress: String) {
-        viewModelScope.launch {
-            stateStore.setAlwaysOnEnabled(deviceAddress, enabled)
-            if (enabled) {
-                serviceActions.startAlwaysOn(deviceAddress)
-            } else {
-                requestShutdownWithDelay(deviceAddress)
-            }
-        }
-    }
-
-    private suspend fun requestShutdownWithDelay(deviceAddress: String) {
-        stateStore.setButtonEnabled(false)
-        serviceActions.requestShutdown(deviceAddress)
-        delay(2.seconds)
-        stateStore.setButtonEnabled(true)
-    }
 }
-

@@ -52,12 +52,6 @@ For more details about Sentry’s handling of data, please see:
 
 * [Sentry Privacy Policy](https://sentry.io/privacy/)
 
-The Application may also use:
-
-* [Google Play Services](https://www.google.com/policies/privacy/)
-
-Please refer to their privacy policies for details about their processing.
-
 **Opt-Out Rights**
 
 You can stop all collection and processing of information by the Application at any time by:

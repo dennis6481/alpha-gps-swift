@@ -18,7 +18,6 @@
     <string name="step1_granted">✓ வழங்கப்பட்டது</string>
     <string name="step2_title">படி 2: பின்னணி இருப்பிட அணுகல்</string>
     <string name="step2_desc">ஆப்ச் பின்னணியில் இருந்தாலும் அல்லது திரை முடக்கத்தில் இருந்தாலும் உங்கள் கேமராவுடன் தொடர்ச்சியான உலக இடம் காட்டும் அமைப்பு (இடம் காட்டி) ஒத்திசைவை அனுமதிக்கிறது.</string>
-    <string name="step2_android10_warning">அடுத்த உரையாடலில் எல்லா நேரத்தையும் இசைவு என்பதைத் தேர்ந்தெடுக்க வேண்டும்</string>
     <string name="step2_grant">கிராண்ட் பின்னணி இடம்</string>
     <string name="step2_granted">✓ வழங்கப்பட்டது</string>
     <string name="view_logs">பதிவுகளைப் பார்க்கவும்</string>
@@ -80,11 +79,6 @@
     <string name="log_settings">பதிவு அமைப்புகள்</string>
     <string name="log_level">பதிவு நிலை</string>
     <string name="log_level_description">பதிவு செய்வதற்கான குறைந்தபட்ச பதிவு நிலை</string>
-    <string name="location_provider_title">இருப்பிட வழங்குநர்</string>
-    <string name="location_provider_play_services">Google Play சேவைகள் (பரிந்துரைக்கப்பட்டது)</string>
-    <string name="location_provider_platform">ஆண்ட்ராய்டு இயங்குதளம் (LocationManager)</string>
-    <string name="location_provider_hint">உங்கள் சாதனத்தில் Google Play சேவைகள் விடுபட்டிருந்தால் அல்லது நம்பகத்தன்மை இல்லாமல் இருந்தால், இயங்குதள வழங்குநருக்கு மாறவும்.</string>
-    <string name="location_provider_restart_required">இந்த மாற்றத்தைப் பயன்படுத்த, ஆப்சை மறுதொடக்கம் செய்து கேமராவை ஆஃப் செய்யவும். பயன்முறையில் எப்போதும் செயலில் இருந்தால், அதை முன்கூட்டியே அணைக்கவும்</string>
     <string name="event_sounds_title">பரிமாற்ற நிகழ்வு ஒலிகள்</string>
     <string name="event_sounds_description">கேமரா மற்றும் சிபிஎச் பரிமாற்ற நிகழ்வுகளுக்கு குறுகிய ஒலிகளை இயக்கவும்.</string>
     <string name="event_sounds_enable_all">நிகழ்வு ஒலிகளை இயக்கு</string>
@@ -163,7 +157,6 @@
     <string name="show_details">விவரங்களைக் காட்டு</string>
     <string name="device_name_with_address">பெயர்: %1$s (%2$s)</string>
     <string name="enable_device">சாதனத்தை இயக்கு</string>
-    <string name="enableConstantly">செயலில் இருங்கள் (எப்போதும் இயக்கத்தில்)</string>
     <string name="enable_remote_control">ரிமோட் கண்ட்ரோலை இயக்கவும்</string>
     <string name="not_paired_tap_to_pair_again">இணைக்கப்படவில்லை, ஊடலை அமைப்புகளில் சாதனத்தை இணைக்கவும்</string>
     <string name="to_pair_with_your_camera_please">உங்கள் கேமரா \\'%1$s\\' உடன் இணைக்க, தயவுசெய்து:</string>
@@ -171,8 +164,6 @@
     <string name="_2_go_to_camera_settings_and_enable_bluetooth_pairing_mode">2. கேமரா அமைப்புகளுக்குச் சென்று புளூடூத்/இணைத்தல் பயன்முறையை இயக்கவும்</string>
     <string name="_3_make_sure_the_camera_is_discoverable">3. கேமரா கண்டுபிடிக்கக்கூடியதா என்பதை உறுதிப்படுத்தவும்</string>
     <string name="once_your_camera_is_ready_tap_continue_to_start_pairing">\nஉங்கள் கேமரா தயாரானதும், இணைக்கத் தொடங்க \\'தொடரவும்\\' என்பதைத் தட்டவும்.</string>
-    <string name="android_12_requires_keep_alive">ஆண்ட்ராய்டு 11 மற்றும் அதற்குக் கீழே இயங்கும் சாதனங்கள் கீப்பிலைவ் பயன்முறையை இயக்க வேண்டும். சாதனத்தைத் தட்டி அமைப்பை இயக்கவும்</string>
-    <string name="always_on_description">முன்புறத்தில் பயன்பாட்டை இயக்குகிறது. ஆக்ரோசமான பேட்டரி சேமிப்பு நடவடிக்கைகள் (எ.கா. Xiaomi மற்றும் பல) சாதனங்களில் நம்பகத்தன்மையுடன் இணைப்பை ஏற்படுத்த முடியாவிட்டால் பயனுள்ளதாக இருக்கும்</string>
     <string name="quick_start_feature_title">விரைவு தொடக்கம்</string>
     <string name="quick_start_feature_description">On the அடுத்தது screen, follow the instructions பெறுநர் பேரிக்காய் your camera. இணைத்தல் முடிந்ததும், ஆப்ச் தானாகவே உங்கள் கேமராவுடன் இணைக்கப்பட்டு இருப்பிடத் தரவை அனுப்பத் தொடங்கும். If it does not தொடங்கு immediately, try restarting your camera.</string>
     <string name="always_on_quickstart">எப்போதும் பயன்முறையில் இருக்கும்</string>
@@ -208,7 +199,6 @@
     <string name="continue_label">தொடரவும்</string>
     <string name="cancel">ரத்துசெய்</string>
     <string name="enable_auto_start_description">உள்ளமைக்கப்பட்ட எப்போதும் சாதனங்களில் சாதனத்தை மறுதொடக்கம் செய்த பிறகு தானாகவே ஆப்சைத் தொடங்கும்.</string>
-    <string name="hint_if_issues_after_switching">குறிப்பு: ஆப்சில் அண்மைக் கால மாற்றங்கள் காரணமாக, எப்போதும் இயக்கத்தில் இருக்கும் பயன்முறையை முடக்கிய பிறகு சிக்கல்களைச் சந்தித்தால், நீங்கள் ஒரு முறை செயலைச் செய்ய வேண்டியிருக்கும். இந்த அமைப்புகளில் சாதனத்தை ஒருமுறை செயலிழக்கச் செய்து மீண்டும் இயக்கவும். பயன்பாட்டைப் புதுப்பித்த பிறகு இது ஒரு முறை மட்டுமே தேவைப்படும் - அடுத்தடுத்த பயன்முறை மாற்றங்கள் உடனடியாக வேலை செய்யும்.</string>
     <string name="sentry_consent_title">ஆல்பா சிபிஎச் மேம்படுத்த உதவுங்கள்</string>
     <string name="sentry_consent_message">அநாமதேய செயலிழப்பு அறிக்கைகள் மற்றும் பிழை பதிவுகளை அனுப்புவதன் மூலம் பயன்பாட்டை மேம்படுத்த எங்களுக்கு உதவ விரும்புகிறீர்களா? இந்தத் செய்தி சிக்கல்களைக் கண்டறிந்து சரிசெய்ய உதவுகிறது. தனிப்பட்ட தரவு அல்லது இருப்பிடத் தகவல்கள் எதுவும் அனுப்பப்படவில்லை. ஆப்ச் அமைப்புகளில் இந்த அமைப்பை நீங்கள் பின்னர் மாற்றலாம்.</string>
     <string name="sentry_consent_allow">இசைவு</string>

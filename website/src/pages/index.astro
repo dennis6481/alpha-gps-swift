@@ -2,9 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const repoUrl = "https://github.com/Saschl/alpha-gps";
-const playStoreUrl = "https://play.google.com/store/apps/details?id=com.saschl.cameragps";
 const appStoreUrl = "https://apps.apple.com/us/app/alpha-gps-geotagging/id6760982303";
-const releasesUrl = "https://github.com/Saschl/alpha-gps/releases";
 const issuesUrl = "https://github.com/Saschl/alpha-gps/issues";
 const weblateUrl = "https://hosted.weblate.org/engage/alpha-gps/";
 const privacyUrl = "https://github.com/Saschl/alpha-gps/blob/main/privacy.md";
@@ -24,17 +22,17 @@ const jsonLd = {
   "@type": "SoftwareApplication",
   name: "Alpha GPS for Geotagging",
   applicationCategory: "PhotographyApplication",
-  operatingSystem: "Android, iOS",
+  operatingSystem: "iOS",
   description:
     "Open-source Sony camera geotagging app that transmits GPS coordinates from your phone to your camera.",
   url: "https://alphagps.app/",
-  sameAs: [repoUrl, releasesUrl],
+  sameAs: [repoUrl],
   offers: {
     "@type": "Offer",
     price: "0",
     priceCurrency: "USD"
   },
-  downloadUrl: [playStoreUrl, appStoreUrl],
+  downloadUrl: appStoreUrl,
   publisher: {
     "@type": "Person",
     name: "Saschl"
@@ -44,7 +42,7 @@ const jsonLd = {
 
 <BaseLayout
   title="Alpha GPS for Geotagging"
-  description="Open-source geotagging app that transmits GPS coordinates from your phone to Sony cameras on Android and iOS."
+  description="Open-source geotagging app that transmits GPS coordinates from your iPhone to Sony cameras."
   jsonLd={jsonLd}
   nav={topNav}
 >
@@ -52,12 +50,11 @@ const jsonLd = {
     <h1>Alpha GPS for Geotagging</h1>
     <p class="lead">
       Open-source geotagging for Sony cameras. Pair once and automatically get
-      accurate GPS coordinates for your photos.
+      accurate GPS coordinates for your photos from your iPhone.
     </p>
     <div class="actions">
-      <a class="button" href={playStoreUrl}>Get it on Google Play</a>
       <a class="button" href={appStoreUrl}>Download on the App Store</a>
-      <a class="button ghost" href={releasesUrl}>APK Releases</a>
+      <a class="button ghost" href={repoUrl}>View Source</a>
     </div>
   </section>
 
@@ -67,7 +64,7 @@ const jsonLd = {
       <article class="card">
         <h3>Reliable background updates</h3>
         <p>
-          Uses platform-specific mechanisms to keep location updates running in the background, even with aggressive battery optimizations.
+          Designed around the iOS app lifecycle so geotag transfers stay dependable during real shooting sessions.
         </p>
       </article>
       <article class="card">
@@ -80,8 +77,8 @@ const jsonLd = {
       <article class="card">
         <h3>Practical troubleshooting</h3>
         <p>
-          Includes logs, recovery options, and an optional always-on mode for
-          tricky vendor-specific Android behavior.
+          Includes logs, recovery options, and clear setup guidance when
+          permissions or camera pairing need attention.
         </p>
       </article>
     </div>
@@ -125,4 +122,3 @@ const jsonLd = {
     <small>Made by Saschl and contributors.</small>
   </section>
 </BaseLayout>
-

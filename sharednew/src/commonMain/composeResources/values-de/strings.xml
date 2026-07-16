@@ -16,7 +16,6 @@
     <string name="step1_granted">✓ Freigegeben</string>
     <string name="step2_title">Schritt 2: Erlaube Standortzugriff im Hintergrund</string>
     <string name="step2_desc">Ermöglicht kontinuierliche Übertragung der Standortdaten, auch im Hintergrund.</string>
-    <string name="step2_android10_warning">Im nächsten Dialog musst du "Immer erlauben" auswählen, damit die App korrekt funktioniert</string>
     <string name="step2_grant">Erlaube Standortzugriff im Hintergrund</string>
     <string name="step2_granted">✓ Freigegeben</string>
     <string name="view_logs">Zeige Logs</string>
@@ -76,11 +75,6 @@
     <string name="log_settings">Log Level Einstellungen</string>
     <string name="log_level">Log Level</string>
     <string name="log_level_description">Minimaler Log Level</string>
-    <string name="location_provider_title">Standortanbieter</string>
-    <string name="location_provider_play_services">Google Play Services (empfohlen)</string>
-    <string name="location_provider_platform">Android Platform (LocationManager)</string>
-    <string name="location_provider_hint">Falls dein Gerät keine Google Play Services unterstützt oder die Standorterfassung unzuverlässig ist, wechsle zum Platform Provider.</string>
-    <string name="location_provider_restart_required">Schalte die Kamera aus und starte die App neu um die Änderungen durchzuführen. Falls der \"Always On\" Modus aktiv ist, deaktiviere diesen zuerst</string>
     <string name="event_sounds_title">Töne für Übertragungsereignisse</string>
     <string name="event_sounds_description">Spielt kurze Töne für Kamera- und GPS-Ereignisse während der Übertragung.</string>
     <string name="event_sounds_enable_all">Ereignistöne aktivieren</string>
@@ -156,15 +150,12 @@
     <string name="show_details">Details anzeigen</string>
     <string name="device_name_with_address">Name: %1$s (%2$s)</string>
     <string name="enable_device">Gerät aktivieren</string>
-    <string name="enableConstantly">Always On (Dauerbetrieb)</string>
     <string name="not_paired_tap_to_pair_again">Nicht gekoppelt. Bitte koppel das Gerät in den Bluetooth-Einstellungen</string>
     <string name="to_pair_with_your_camera_please">Um die Kamera '%1$s' zu koppeln, bitte:</string>
     <string name="_1_turn_on_your_camera">\n1. Schalte die Kamera ein</string>
     <string name="_2_go_to_camera_settings_and_enable_bluetooth_pairing_mode">2. Gehe in die Einstellungen und schalte den Bluetooth-Kopplungsmodus ein</string>
     <string name="_3_make_sure_the_camera_is_discoverable">3. Gehe in den Kopplungsmodus</string>
     <string name="once_your_camera_is_ready_tap_continue_to_start_pairing">\nSobald deine Kamera bereit ist, tippe auf \\'Weiter.\\' um das Koppeln zu starten.</string>
-    <string name="android_12_requires_keep_alive">Geräte mit Android 11 oder älter müssen den Keepalive-Modus aktivieren. Tippe auf das Gerät und aktiviere die Einstellung</string>
-    <string name="always_on_description">Lässt die App im Vordergrund laufen. Nützliich, wenn die Verbindung nicht verlässlich automatisch hergestellt werden kann (z.B. durch aggressive Batteriesparmaßen bei Xiaomi Geräten und möglicherweise weiteren)</string>
     <string name="quick_start_feature_title">Schnellstart</string>
     <string name="quick_start_feature_description">Folgen Sie den Anweisungen auf dem nächsten Bildschirm, um Ihre Kamera zu koppeln. Nach Abschluss der Kopplung verbindet sich die App automatisch mit Ihrer Kamera und beginnt mit der Übertragung der Standortdaten. Falls dies nicht geschieht, starten Sie Ihre Kamera neu.</string>
     <string name="always_on_quickstart">Always-on Modus</string>
@@ -202,7 +193,6 @@
     <string name="continue_label">Weiter</string>
     <string name="cancel">Abbrechen</string>
     <string name="enable_auto_start_description">Startet die App nach einem Geräte-Neustart automatisch für Kameras, für die der „Always On"-Modus konfiguriert ist.</string>
-    <string name="hint_if_issues_after_switching">Hinweis: Aufgrund von kürzlichen Änderungen in der App kann es nach dem Deaktivieren des „Always On" - Modus erforderlich sein, einmalig eine Aktion durchzuführen. Deaktivieren und reaktivieren Sie das Gerät einfach einmal in diesen Einstellungen. Dies ist nur einmal nach dem App-Update nötig – nachfolgende Moduswechsel funktionieren sofort.</string>
     <string name="sentry_consent_title">Helfen Sie, Alpha GPS zu verbessern</string>
     <string name="sentry_consent_message">Möchten Sie uns helfen, die App zu verbessern, indem Sie anonyme Absturzberichte und Fehlerprotokolle senden? Diese Informationen helfen uns, Probleme zu erkennen und zu beheben. Es werden keine personenbezogenen Daten oder Standortinformationen übertragen. Sie können diese Einstellung später in den App-Einstellungen ändern.</string>
     <string name="sentry_consent_allow">Erlauben</string>
@@ -246,7 +236,6 @@
     <string name="guide_repair_title">Kamera verbindet sich, aber GPS funktioniert nicht</string>
     <string name="guide_repair_description">Typisch, wenn die Kamera zuvor mit Sonys Creators' App oder Imaging Edge Mobile eingerichtet war: Das Telefon ist bereits mit der Kamera gekoppelt, daher wird keine neue Kopplung angefragt — die Standortübertragung funktioniert mit Alpha GPS aber nicht richtig. Das Entfernen der alten Kopplung überall behebt das Problem.</string>
     <string name="guide_repair_step_phone">Entferne die Kamera aus den Bluetooth-Einstellungen deines Telefons:</string>
-    <string name="guide_repair_step_phone_path_android">Einstellungen → Verbundene Geräte (Bluetooth) → deine Kamera → Entfernen</string>
     <string name="guide_repair_step_phone_path_ios">Einstellungen → Bluetooth → ⓘ neben der Kamera → Dieses Gerät ignorieren</string>
     <string name="guide_repair_step_camera">Lösche an der Kamera die alte Kopplung (ältere Modelle haben diesen Menüpunkt nicht — dort ersetzt eine neue Kopplung einfach die alte):</string>
     <string name="guide_repair_step_camera_path">MENU → Netzwerk → Bluetooth → Gekopp. Gerät verwalten</string>
@@ -262,9 +251,7 @@
     <string name="guide_accuracy_title">Standort ist ungenau oder veraltet</string>
     <string name="guide_accuracy_description">Werden Fotos mit einer deutlich abweichenden Position versehen, darf die App meist nicht den genauen Standort verwenden.</string>
     <string name="guide_accuracy_step_precise">Erlaube Alpha GPS den genauen Standort:</string>
-    <string name="guide_accuracy_step_precise_path_android">Einstellungen → Apps → Alpha GPS → Berechtigungen → Standort → Genauen Standort verwenden</string>
     <string name="guide_accuracy_step_precise_path_ios">Einstellungen → Datenschutz &amp; Sicherheit → Ortungsdienste → Alpha GPS → Genauer Standort → Ein</string>
-    <string name="guide_accuracy_step_battery">Nimm die App von der Akku-Optimierung aus, damit die Übertragung im Hintergrund weiterläuft: Einstellungen → Apps → Alpha GPS → Akku → Nicht eingeschränkt.</string>
     <!-- Contextual pairing-failure troubleshooting (shown when the camera rejects pairing) -->
     <string name="pairing_failed_device_message">Die Kamera '%1$s' hat die Kopplung abgelehnt.</string>
     <string name="pairing_failed_hint_intro">Das passiert häufig, wenn die Kamera nicht im Kopplungsmodus ist oder noch mit einem anderen Gerät gekoppelt ist:</string>
