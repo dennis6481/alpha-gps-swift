@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-struct ContentView: View {
+struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var model = AlphaGPSAppModel()
     @State private var path: [Route] = []

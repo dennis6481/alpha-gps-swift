@@ -88,6 +88,19 @@ final class AppStorage {
         replace(record)
     }
 
+    @discardableResult
+    func mergeLearnedServiceUUIDs(identifier: String, name: String?, serviceUUIDs: [String]) -> [String] {
+        guard !serviceUUIDs.isEmpty else {
+            return record(for: identifier)?.learnedServiceUUIDs ?? []
+        }
+        var record = upsertRecord(identifier: identifier, name: name)
+        let existing = Set(record.learnedServiceUUIDs.map { $0.uppercased() })
+        let merged = existing.union(serviceUUIDs.map { $0.uppercased() })
+        record.learnedServiceUUIDs = merged.sorted()
+        replace(record)
+        return record.learnedServiceUUIDs
+    }
+
     func deleteRecord(identifier: String) {
         records = records.filter { $0.id.caseInsensitiveCompare(identifier) != .orderedSame }
     }

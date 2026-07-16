@@ -155,6 +155,80 @@ enum LocationPacketBuilder {
     }
 }
 
+struct SonyAdvertisementStatus: Equatable {
+    let manufacturerHex: String
+    let modelCode: String?
+    let cameraOn: Bool?
+    let wirelessPowerOnEnabled: Bool?
+    let pairingSupported: Bool?
+    let pairingEnabled: Bool?
+    let locationFunctionSupported: Bool?
+    let locationFunctionEnabled: Bool?
+    let remoteFunctionEnabled: Bool?
+
+    var shouldAutoConnect: Bool {
+        cameraOn != false
+    }
+
+    var summary: String {
+        [
+            "manufacturer=\(manufacturerHex)",
+            "model=\(modelCode ?? "unknown")",
+            "cameraOn=\(format(cameraOn))",
+            "wirelessPowerOn=\(format(wirelessPowerOnEnabled))",
+            "pairing=\(format(pairingEnabled))",
+            "location=\(format(locationFunctionEnabled))",
+            "remote=\(format(remoteFunctionEnabled))"
+        ].joined(separator: " ")
+    }
+
+    private func format(_ value: Bool?) -> String {
+        value.map { $0 ? "true" : "false" } ?? "unknown"
+    }
+}
+
+enum SonyAdvertisementParser {
+    static func parse(manufacturerData: Data?) -> SonyAdvertisementStatus? {
+        guard let manufacturerData, manufacturerData.count >= 8 else { return nil }
+        let bytes = [UInt8](manufacturerData)
+        let companyId = UInt16(bytes[0]) | (UInt16(bytes[1]) << 8)
+        guard companyId == 0x012D else { return nil }
+
+        let modelCode: String?
+        if bytes.count >= 8 {
+            modelCode = String(bytes: bytes[6...7], encoding: .ascii)
+        } else {
+            modelCode = nil
+        }
+
+        var tag21: UInt8?
+        var tag22: UInt8?
+        var index = 8
+        while index + 2 < bytes.count {
+            let tag = bytes[index]
+            let value = bytes[index + 1]
+            if tag == 0x21 {
+                tag21 = value
+            } else if tag == 0x22 {
+                tag22 = value
+            }
+            index += 3
+        }
+
+        return SonyAdvertisementStatus(
+            manufacturerHex: bytes.map { String(format: "%02X", $0) }.joined(separator: " "),
+            modelCode: modelCode,
+            cameraOn: tag21.map { ($0 & 0x40) != 0 },
+            wirelessPowerOnEnabled: tag21.map { ($0 & 0x80) != 0 },
+            pairingSupported: tag22.map { ($0 & 0x80) != 0 },
+            pairingEnabled: tag22.map { ($0 & 0x40) != 0 },
+            locationFunctionSupported: tag22.map { ($0 & 0x20) != 0 },
+            locationFunctionEnabled: tag22.map { ($0 & 0x10) != 0 },
+            remoteFunctionEnabled: tag22.map { ($0 & 0x02) != 0 }
+        )
+    }
+}
+
 enum RemoteControlParser {
     static func isRemoteFeatureActive(_ value: Data) -> Bool {
         !value.isEmpty && value != Data([0x02, 0xC3, 0x00])

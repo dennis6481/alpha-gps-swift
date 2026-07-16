@@ -84,6 +84,7 @@ private final class CameraSession {
     var hasRetriedConfigRead = false
     var remoteProbeTask: Task<Void, Never>?
     var shutterSequenceTask: Task<Void, Never>?
+    var backgroundIdleDisconnectTask: Task<Void, Never>?
 
     init(identifier: String, peripheral: CBPeripheral) {
         self.identifier = identifier.uppercased()
@@ -112,8 +113,8 @@ final class CameraConnectionService: NSObject, ObservableObject {
     @Published var pairingFailedDeviceName: String?
     @Published var showPreciseLocationAlert = false
 
-    private let storage = NativeAppStorage.shared
-    private let logStore = NativeLogStore.shared
+    private let storage = AppStorage.shared
+    private let logStore = AppLogStore.shared
     private let locationManager = CLLocationManager()
     private var logCancellable: AnyCancellable?
     private var central: CBCentralManager?
@@ -124,14 +125,32 @@ final class CameraConnectionService: NSObject, ObservableObject {
     private var latestLocation: CLLocation?
     private var hasSessionLocation = false
     private var locationTimer: Timer?
-    private var autoReconnectRejectedIdentifiers: Set<String> = []
     private var nextAutoConnectAttemptAt: [String: Date] = [:]
+    private let backgroundIdleDisconnectDelay: TimeInterval = 15
+    private let handshakeFailureReconnectCooldown: TimeInterval = 45
+    private let genericAccessServiceUUID = CBUUID(string: "1800")
 
     private let serviceUUIDs = [
         CBUUID(string: SonyBluetoothConstants.locationServiceUUID),
         CBUUID(string: SonyBluetoothConstants.controlServiceUUID),
         CBUUID(string: SonyBluetoothConstants.remoteServiceUUID)
     ]
+
+    private var backgroundScanServiceUUIDs: [CBUUID] {
+        let base = serviceUUIDs.map { $0.uuidString.uppercased() } + [genericAccessServiceUUID.uuidString.uppercased()]
+        let learned = storage.records
+            .filter { $0.isDeviceEnabled }
+            .flatMap { $0.learnedServiceUUIDs.map { $0.uppercased() } }
+            .filter { isSonyVendorServiceUUID($0) }
+        return Array(Set(base + learned))
+            .sorted()
+            .map { CBUUID(string: $0) }
+    }
+
+    private func isSonyVendorServiceUUID(_ uuidString: String) -> Bool {
+        let normalized = uuidString.uppercased()
+        return normalized.hasPrefix("8000") && normalized.hasSuffix("-FFFF-FFFF-FFFFFFFFFFFF")
+    }
 
     private let knownCharacteristicUUIDs = [
         CBUUID(string: SonyBluetoothConstants.locationWriteUUID),
@@ -190,8 +209,13 @@ final class CameraConnectionService: NSObject, ObservableObject {
 
     func setForeground(_ foreground: Bool) {
         isForeground = foreground
-        if foreground && !hasPreciseAccuracyAuthorization() {
-            showPreciseLocationAlert = true
+        if foreground {
+            cancelBackgroundIdleDisconnects()
+            if !hasPreciseAccuracyAuthorization() {
+                showPreciseLocationAlert = true
+            }
+        } else {
+            readySessions().forEach { scheduleBackgroundIdleDisconnect(for: $0, reason: "app backgrounded") }
         }
         syncScanning()
     }
@@ -313,8 +337,9 @@ final class CameraConnectionService: NSObject, ObservableObject {
             central?.scanForPeripherals(withServices: nil, options: nil)
             logStore.debug("Bluetooth foreground scan started visible=\(isDevicesScreenVisible) autoScan=\(settings.isAutoScanEnabled)")
         } else if shouldScanForSavedDevicesInBackground {
-            central?.scanForPeripherals(withServices: serviceUUIDs, options: nil)
-            logStore.info("Bluetooth background saved-device scan started services=\(serviceUUIDs.map { $0.uuidString }.joined(separator: ","))")
+            let scanServices = backgroundScanServiceUUIDs
+            central?.scanForPeripherals(withServices: scanServices, options: nil)
+            logStore.info("Bluetooth background saved-device scan started services=\(formatUUIDs(scanServices))")
         } else {
             central?.stopScan()
             logStore.debug("Bluetooth scan stopped visible=\(isDevicesScreenVisible) foreground=\(isForeground) appEnabled=\(settings.isAppEnabled) autoScan=\(settings.isAutoScanEnabled) savedEnabled=\(hasEnabledSavedDevices)")
@@ -331,17 +356,16 @@ final class CameraConnectionService: NSObject, ObservableObject {
 
     private func connectPeripheral(_ peripheral: CBPeripheral, forcePlainConnection: Bool = false) {
         let id = peripheral.identifier.uuidString.uppercased()
-        let canUseSystemReconnect = storage.record(for: id)?.isDeviceEnabled == true &&
-            !autoReconnectRejectedIdentifiers.contains(id) &&
-            !forcePlainConnection
-        let options: [String: Any]? = canUseSystemReconnect
-            ? [
-                CBConnectPeripheralOptionEnableAutoReconnect: NSNumber(value: true),
-                CBConnectPeripheralOptionNotifyOnConnectionKey: NSNumber(value: true)
-            ]
-            : nil
-        logStore.debug("CoreBluetooth connect requested \(peripheral.name ?? id) systemReconnect=\(canUseSystemReconnect) forcePlain=\(forcePlainConnection)")
-        central?.connect(peripheral, options: options)
+        logStore.debug("CoreBluetooth connect requested \(peripheral.name ?? id) systemReconnect=false forcePlain=\(forcePlainConnection)")
+        central?.connect(peripheral, options: nil)
+    }
+
+    private func beginAutomaticConnection(to peripheral: CBPeripheral, advertisementData: [String: Any], reason: String) {
+        let id = peripheral.identifier.uuidString.uppercased()
+        guard shouldAutoConnectDiscoveredPeripheral(peripheral, advertisementData: advertisementData) else { return }
+        logStore.info("Auto-connecting saved camera \(peripheral.name ?? id) reason=\(reason) foreground=\(isForeground)")
+        session(for: peripheral).phase = .connecting
+        connectPeripheral(peripheral)
     }
 
     private func reconnectToSavedDevices() {
@@ -357,10 +381,8 @@ final class CameraConnectionService: NSObject, ObservableObject {
             if peripheral.state == .connected {
                 attachConnectedPeripheral(peripheral)
                 beginHandshake(for: id)
-            } else if sessions[id]?.phase != .connecting {
-                session(for: peripheral).phase = .connecting
-                logStore.info("Connecting to saved device \(peripheral.name ?? id)")
-                connectPeripheral(peripheral)
+            } else {
+                logStore.info("Saved device \(peripheral.name ?? id) restored for scanning; waiting for advertisement before connecting")
             }
         }
         refreshDevices()
@@ -370,6 +392,7 @@ final class CameraConnectionService: NSObject, ObservableObject {
         let id = identifier.uppercased()
         sessions[id]?.remoteProbeTask?.cancel()
         sessions[id]?.shutterSequenceTask?.cancel()
+        sessions[id]?.backgroundIdleDisconnectTask?.cancel()
         sessions[id]?.operationChain?.cancel()
         if let peripheral = sessions[id]?.peripheral ?? discovered[id], central?.state == .poweredOn {
             logStore.info("Disconnect requested for \(peripheral.name ?? id)")
@@ -386,6 +409,7 @@ final class CameraConnectionService: NSObject, ObservableObject {
         sessions.values.forEach { session in
             session.remoteProbeTask?.cancel()
             session.shutterSequenceTask?.cancel()
+            session.backgroundIdleDisconnectTask?.cancel()
             session.operationChain?.cancel()
             central?.cancelPeripheralConnection(session.peripheral)
         }
@@ -557,7 +581,7 @@ final class CameraConnectionService: NSObject, ObservableObject {
                 session.notifiableCharacteristics.removeAll()
                 session.discoveredServiceCount = 0
                 session.pairingGateCharacteristic = nil
-                session.peripheral.discoverServices(serviceUUIDs)
+                session.peripheral.discoverServices(nil)
                 initiated = true
             case .read(let uuid):
                 guard let characteristic = session.characteristics[uuid] else {
@@ -631,6 +655,9 @@ final class CameraConnectionService: NSObject, ObservableObject {
     private func failSession(_ session: CameraSession, reason: String) {
         session.isHandshakeInProgress = false
         session.phase = .error
+        session.backgroundIdleDisconnectTask?.cancel()
+        nextAutoConnectAttemptAt[session.identifier] = Date().addingTimeInterval(handshakeFailureReconnectCooldown)
+        logStore.warning("Auto reconnect paused for \(session.peripheral.name ?? session.identifier) cooldown=\(Int(handshakeFailureReconnectCooldown))s reason=\(reason)")
         logStore.error("\(reason): \(session.peripheral.name ?? session.identifier)")
         central?.cancelPeripheralConnection(session.peripheral)
         refreshDevices()
@@ -648,11 +675,72 @@ final class CameraConnectionService: NSObject, ObservableObject {
             if companyId == 0x012D { return true }
         }
 
-        let advertisedServices = advertisementData[CBAdvertisementDataServiceUUIDsKey] as? [CBUUID] ?? []
-        return advertisedServices.contains { serviceUUIDs.contains($0) }
+        let advertisedServices = advertisedServiceUUIDs(from: advertisementData)
+        let scanServices = Set(backgroundScanServiceUUIDs.map { $0.uuidString.uppercased() })
+        return advertisedServices.contains { scanServices.contains($0.uuidString.uppercased()) }
     }
 
-    private func shouldAutoConnectDiscoveredPeripheral(_ peripheral: CBPeripheral) -> Bool {
+    private func advertisedServiceUUIDs(from advertisementData: [String: Any]) -> [CBUUID] {
+        let keys = [
+            CBAdvertisementDataServiceUUIDsKey,
+            CBAdvertisementDataOverflowServiceUUIDsKey,
+            CBAdvertisementDataSolicitedServiceUUIDsKey
+        ]
+        return keys.flatMap { advertisementData[$0] as? [CBUUID] ?? [] }
+    }
+
+    private func hasSonyProtocolService(in advertisementData: [String: Any]) -> Bool {
+        let advertised = Set(advertisedServiceUUIDs(from: advertisementData).map { $0.uuidString.uppercased() })
+        let sonyServices = Set(serviceUUIDs.map { $0.uuidString.uppercased() })
+        return !advertised.intersection(sonyServices).isEmpty
+    }
+
+    private func isGenericOnlyAdvertisement(_ advertisementData: [String: Any]) -> Bool {
+        let advertised = Set(advertisedServiceUUIDs(from: advertisementData).map { $0.uuidString.uppercased() })
+        return advertised == [genericAccessServiceUUID.uuidString.uppercased()]
+    }
+
+    private func formatUUIDs(_ uuids: [CBUUID]) -> String {
+        guard !uuids.isEmpty else { return "none" }
+        return uuids.map { $0.uuidString.uppercased() }.sorted().joined(separator: ",")
+    }
+
+    private func logAdvertisement(
+        peripheral: CBPeripheral,
+        id: String,
+        advertisementData: [String: Any],
+        rssi: NSNumber,
+        isNew: Bool
+    ) {
+        let serviceUUIDs = advertisementData[CBAdvertisementDataServiceUUIDsKey] as? [CBUUID] ?? []
+        let overflowUUIDs = advertisementData[CBAdvertisementDataOverflowServiceUUIDsKey] as? [CBUUID] ?? []
+        let solicitedUUIDs = advertisementData[CBAdvertisementDataSolicitedServiceUUIDsKey] as? [CBUUID] ?? []
+        let manufacturerData = advertisementData[CBAdvertisementDataManufacturerDataKey] as? Data
+        let status = SonyAdvertisementParser.parse(manufacturerData: manufacturerData)
+        let manufacturerBytes = manufacturerData?.count ?? 0
+        let statusSummary = status?.summary ?? "manufacturerBytes=\(manufacturerBytes) sonyStatus=unknown"
+        let message = "Advertisement Sony camera \(peripheral.name ?? id) rssi=\(rssi) saved=\(storage.record(for: id) != nil) foreground=\(isForeground) services=\(formatUUIDs(serviceUUIDs)) overflow=\(formatUUIDs(overflowUUIDs)) solicited=\(formatUUIDs(solicitedUUIDs)) \(statusSummary)"
+        if isNew {
+            logStore.info(message)
+        } else {
+            logStore.debug(message)
+        }
+    }
+
+    private func learnServiceUUIDs(identifier: String, name: String?, source: String, uuids: [CBUUID]) {
+        let id = identifier.uppercased()
+        guard storage.record(for: id) != nil else { return }
+        let before = Set(storage.record(for: id)?.learnedServiceUUIDs.map { $0.uppercased() } ?? [])
+        let incoming = Set(uuids.map { $0.uuidString.uppercased() }.filter { isSonyVendorServiceUUID($0) })
+        guard !incoming.isEmpty else { return }
+        let newUUIDs = incoming.subtracting(before)
+        let merged = storage.mergeLearnedServiceUUIDs(identifier: id, name: name, serviceUUIDs: Array(incoming))
+        guard !newUUIDs.isEmpty else { return }
+        logStore.info("Learned Sony service UUIDs source=\(source) device=\(name ?? id) new=\(newUUIDs.sorted().joined(separator: ",")) total=\(merged.count)")
+        syncScanning()
+    }
+
+    private func shouldAutoConnectDiscoveredPeripheral(_ peripheral: CBPeripheral, advertisementData: [String: Any]) -> Bool {
         let id = peripheral.identifier.uuidString.uppercased()
         guard settings.isAppEnabled,
               storage.record(for: id)?.isDeviceEnabled == true,
@@ -661,10 +749,29 @@ final class CameraConnectionService: NSObject, ObservableObject {
               sessions[id]?.phase != .transmitting else {
             return false
         }
+        if let status = SonyAdvertisementParser.parse(manufacturerData: advertisementData[CBAdvertisementDataManufacturerDataKey] as? Data),
+           !status.shouldAutoConnect {
+            logStore.info("Auto-connect skipped for \(peripheral.name ?? id): Sony advertisement indicates camera off \(status.summary)")
+            return false
+        }
         if let nextAttempt = nextAutoConnectAttemptAt[id], nextAttempt > Date() {
             return false
         }
-        return !isForeground || isDevicesScreenVisible
+
+        let sonyProtocolAdvertisement = hasSonyProtocolService(in: advertisementData)
+        let genericOnlyAdvertisement = isGenericOnlyAdvertisement(advertisementData)
+        let status = SonyAdvertisementParser.parse(manufacturerData: advertisementData[CBAdvertisementDataManufacturerDataKey] as? Data)
+        if sonyProtocolAdvertisement {
+            return true
+        }
+        if genericOnlyAdvertisement, status?.locationFunctionEnabled == true {
+            logStore.info("Auto-connecting generic-only Sony advertisement for probe \(peripheral.name ?? id) status=\(status?.summary ?? "unknown")")
+            return true
+        }
+        if genericOnlyAdvertisement {
+            logStore.debug("Auto-connect skipped for \(peripheral.name ?? id): generic-only advertisement status=\(status?.summary ?? "unknown")")
+        }
+        return false
     }
 
     private func refreshDevices() {
@@ -699,9 +806,33 @@ final class CameraConnectionService: NSObject, ObservableObject {
         sessions.values.filter { $0.phase == .transmitting }
     }
 
+    private func cancelBackgroundIdleDisconnects() {
+        sessions.values.forEach {
+            $0.backgroundIdleDisconnectTask?.cancel()
+            $0.backgroundIdleDisconnectTask = nil
+        }
+    }
+
+    private func scheduleBackgroundIdleDisconnect(for session: CameraSession, reason: String) {
+        guard !isForeground, settings.isAppEnabled, session.phase == .transmitting else { return }
+        session.backgroundIdleDisconnectTask?.cancel()
+        session.backgroundIdleDisconnectTask = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: UInt64(backgroundIdleDisconnectDelay * 1_000_000_000))
+            guard !Task.isCancelled,
+                  !self.isForeground,
+                  self.sessions[session.identifier] === session,
+                  session.phase == .transmitting else {
+                return
+            }
+            self.logStore.info("Background idle disconnect for \(session.peripheral.name ?? session.identifier) reason=\(reason) delay=\(Int(self.backgroundIdleDisconnectDelay))s")
+            self.disconnect(identifier: session.identifier)
+        }
+    }
+
     private func onDeviceReady(_ session: CameraSession) {
         startLocationUpdatesIfNeeded()
         sendImmediateIfCached(to: session)
+        scheduleBackgroundIdleDisconnect(for: session, reason: "ready in background")
     }
 
     private func updateLocationTracking() {
@@ -771,6 +902,7 @@ final class CameraConnectionService: NSObject, ObservableObject {
             guard let self else { return }
             let result = await write(SonyBluetoothConstants.locationWriteUUID, value: packet, session: session)
             logStore.debug("Location packet sent to \(session.peripheral.name ?? session.identifier) bytes=\(packet.count) result=\(result)")
+            scheduleBackgroundIdleDisconnect(for: session, reason: "location sent")
         }
     }
 
@@ -856,6 +988,7 @@ extension CameraConnectionService: CBCentralManagerDelegate {
             discovered[id] = peripheral
             peripheral.delegate = self
             if peripheral.state == .connected {
+                logStore.info("System restored already-connected peripheral \(peripheral.name ?? id); resuming handshake")
                 attachConnectedPeripheral(peripheral)
                 beginHandshake(for: id)
             }
@@ -874,15 +1007,10 @@ extension CameraConnectionService: CBCentralManagerDelegate {
         let id = peripheral.identifier.uuidString.uppercased()
         let isNew = discovered[id] == nil
         discovered[id] = peripheral
-        if isNew {
-            logStore.info("Discovered Sony camera \(peripheral.name ?? id) rssi=\(RSSI) saved=\(storage.record(for: id) != nil) foreground=\(isForeground)")
-        }
+        logAdvertisement(peripheral: peripheral, id: id, advertisementData: advertisementData, rssi: RSSI, isNew: isNew)
+        learnServiceUUIDs(identifier: id, name: peripheral.name, source: "advertisement", uuids: advertisedServiceUUIDs(from: advertisementData))
 
-        if shouldAutoConnectDiscoveredPeripheral(peripheral) {
-            logStore.info("Auto-connecting discovered saved camera \(peripheral.name ?? id) foreground=\(isForeground)")
-            session(for: peripheral).phase = .connecting
-            connectPeripheral(peripheral)
-        }
+        beginAutomaticConnection(to: peripheral, advertisementData: advertisementData, reason: "advertisement")
 
         refreshDevices()
     }
@@ -900,19 +1028,9 @@ extension CameraConnectionService: CBCentralManagerDelegate {
         let id = peripheral.identifier.uuidString.uppercased()
         let message = error?.localizedDescription ?? "unknown error"
         sessions[id]?.phase = .error
+        sessions[id]?.backgroundIdleDisconnectTask?.cancel()
         sessions.removeValue(forKey: id)
         logStore.error("Failed to connect to \(peripheral.name ?? id): \(message)")
-
-        if message.localizedCaseInsensitiveContains("parameter"),
-           storage.record(for: id)?.isDeviceEnabled == true,
-           !autoReconnectRejectedIdentifiers.contains(id) {
-            autoReconnectRejectedIdentifiers.insert(id)
-            logStore.warning("System auto reconnect option rejected for \(peripheral.name ?? id); retrying plain CoreBluetooth connect")
-            session(for: peripheral).phase = .connecting
-            connectPeripheral(peripheral, forcePlainConnection: true)
-            refreshDevices()
-            return
-        }
 
         nextAutoConnectAttemptAt[id] = Date().addingTimeInterval(10)
         refreshDevices()
@@ -924,6 +1042,7 @@ extension CameraConnectionService: CBCentralManagerDelegate {
         sessions[id]?.pendingOperation?.timeoutTask?.cancel()
         sessions[id]?.remoteProbeTask?.cancel()
         sessions[id]?.shutterSequenceTask?.cancel()
+        sessions[id]?.backgroundIdleDisconnectTask?.cancel()
         sessions[id]?.operationChain?.cancel()
         sessions.removeValue(forKey: id)
         logStore.info("Disconnected from \(peripheral.name ?? id) error=\(error?.localizedDescription ?? "none")")
@@ -942,9 +1061,18 @@ extension CameraConnectionService: CBPeripheralDelegate {
             completePending(for: session, result: .failure)
             return
         }
-        logStore.info("Discovered services count=\(services.count) for \(peripheral.name ?? id)")
-        session.discoveredServiceCount = services.count
-        services.forEach { service in
+        let discoveredServices = services.map { $0.uuid }
+        logStore.info("Discovered services count=\(services.count) for \(peripheral.name ?? id) services=\(formatUUIDs(discoveredServices))")
+        learnServiceUUIDs(identifier: id, name: peripheral.name, source: "gatt", uuids: discoveredServices)
+
+        let protocolServices = services.filter { serviceUUIDs.contains($0.uuid) }
+        guard !protocolServices.isEmpty else {
+            logStore.error("No known Sony protocol services found for \(peripheral.name ?? id)")
+            completePending(for: session, result: .failure)
+            return
+        }
+        session.discoveredServiceCount = protocolServices.count
+        protocolServices.forEach { service in
             logStore.debug("Discovering characteristics for service \(service.uuid.uuidString)")
             peripheral.discoverCharacteristics(nil, for: service)
         }
