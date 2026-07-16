@@ -196,7 +196,6 @@
     <string name="device_icon">Ikon perangkat</string>
     <string name="show_details">Tampilkan detail</string>
     <string name="device_name_with_address">Nama: %1$s (%2$s)</string>
-    <string name="is_there_documenation_answer_coffee">Jika Anda menyukai aplikasi ini dan ingin mendukung pengembangannya, Anda bisa mentraktir saya kopi ☕️</string>
     <string name="app_standby_title">Siaga</string>
     <string name="app_standby_content">Menunggu kamera untuk terhubung</string>
     <string name="notification_channel_name">Status transmisi</string>
@@ -206,15 +205,4 @@
     <string name="bluetooth_connect_required_desc">Aplikasi ini memerlukan izin Bluetooth Connect untuk menemukan dan berkomunikasi dengan perangkat kamera Anda.</string>
     <string name="bluetooth_connect_grant_button">Berikan Izin Bluetooth</string>
     <string name="bluetooth_connect_permanently_denied">Izin Bluetooth telah ditolak secara permanen. Silakan buka Pengaturan Aplikasi, navigasikan ke Izin → Perangkat di sekitar, dan berikan izin secara manual.</string>
-    <string name="tip_jar">Toples Tips</string>
-    <string name="tip_jar_description">Menikmati aplikasi ini? Tips membantu menutupi biaya Apple Developer Program ($99/tahun) yang diperlukan untuk menjaga aplikasi ini tetap ada di App Store. Ini sepenuhnya opsional — terima kasih telah menggunakan Alpha GPS! ❤️</string>
-    <string name="tip_jar_loading">Memuat…</string>
-    <string name="tip_jar_thank_you">Terima kasih banyak atas dukungan Anda! ️</string>
-    <string name="tip_jar_unavailable">Opsi tip tidak tersedia saat ini.</string>
-    <string name="tip_jar_error_prefix">Terjadi kesalahan:</string>
-    <string name="tip_jar_dismiss">Tutup</string>
-    <string name="donation_dialog_title">Menikmati Alpha GPS?</string>
-    <string name="donation_dialog_message">Jika aplikasi ini membantu fotografi Anda, donasi kecil membantu menjaga pengembangan tetap berlanjut. Ini sepenuhnya opsional.</string>
-    <string name="donation_dialog_confirm">Dukung proyek</string>
-    <string name="donation_dialog_dismiss">Tidak sekarang</string>
 </resources>

@@ -164,7 +164,6 @@
     <string name="will_show_welcome">Willkommensbildschirm wird beim nächsten Start angezeigt!</string>
     <string name="is_there_documenation">Gibt es irgendwo eine Dokumentation?</string>
     <string name="is_there_documenation_answer">Ja! Bitte besuchen Sie die GitHub Seite. \nDort können sie auch Probleme/Bugs mit der Anwendung melden oder kontaktieren Sie uns per E-Mail:</string>
-    <string name="is_there_documenation_answer_coffee">Falls dir die App gefällt und du die Entwicklung unterstützen willst, folge dem Link ☕️</string>
     <string name="app_standby_title">Standby</string>
     <string name="app_standby_content">Warten auf Kameraverbindung</string>
     <string name="language_settings">Spracheinstellungen</string>
@@ -208,17 +207,6 @@
     <string name="bluetooth_connect_permanently_denied">Die Bluetooth-Berechtigung wurde dauerhaft verweigert. Bitte öffne die App-Einstellungen, navigiere zu Berechtigungen → Geräte in der Nähe und erteile die Berechtigung manuell.</string>
     <string name="auto_scan">Start Scan nach Öffnen der App</string>
     <string name="auto_scan_description">Suche automatisch nach Kameras in der Nähe wenn der Startbildschirm sichtbar ist</string>
-    <string name="tip_jar">Spenden</string>
-    <string name="tip_jar_description">Gefällt dir die App? Mit einer Spende kannst du mir helfen, die Apple Gebühren für Entwickler zu finanzieren (99€/Jahr). Eine Spende ist komplett optional, vielen Dank für die Benutzung von Alpha GPS! ❤️</string>
-    <string name="tip_jar_loading">Laden…</string>
-    <string name="tip_jar_thank_you">Vielen Dank für deine Unterstützung!</string>
-    <string name="tip_jar_unavailable">Spenden sind momentan nicht möglich.</string>
-    <string name="tip_jar_error_prefix">Etwas ist schief gelaufen:</string>
-    <string name="tip_jar_dismiss">Verwerfen</string>
-    <string name="donation_dialog_title">Gefällt die Alpha GPS?</string>
-    <string name="donation_dialog_message">Falls die App dich beim Fotografieren unterstützt, würde ich mich über eine kleine Spende freuen. Das ist natürlich komplett optional, unterstützt jedoch die Weiterentwicklung.</string>
-    <string name="donation_dialog_confirm">Unterstütze das Projekt</string>
-    <string name="donation_dialog_dismiss">Nicht jetzt</string>
     <string name="enable_remote_control">Fernbedienung aktivieren</string>
     <!-- Troubleshooting guide (visual step-by-step screen, shared by both platforms) -->
     <string name="guide_title">Fehlerbehebung</string>

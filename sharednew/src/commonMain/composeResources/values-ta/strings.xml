@@ -172,7 +172,6 @@
     <string name="will_show_welcome">அடுத்த வெளியீட்டில் வரவேற்பு திரை காண்பிக்கப்படும்!</string>
     <string name="is_there_documenation">ஏதேனும் ஆவணங்கள் உள்ளதா?</string>
     <string name="is_there_documenation_answer">ஆம்! Github பக்கத்தைப் பார்வையிடவும் \nநீங்கள் ஆப்சில் உள்ள சிக்கல்களைப் புகாரளிக்கலாம் அல்லது மின்னஞ்சல் மூலம் எங்களைத் தொடர்புகொள்ளலாம்:</string>
-    <string name="is_there_documenation_answer_coffee">நீங்கள் பயன்பாட்டை விரும்பி, வளர்ச்சியை ஆதரிக்க விரும்பினால், நீங்கள் எனக்கு ஒரு காபி வாங்கலாம் ☕️</string>
     <string name="language_settings">மொழி அமைப்புகள்</string>
     <string name="language_selection">மொழி தேர்வு</string>
     <string name="language_system">மண்டலம்</string>
@@ -210,15 +209,4 @@
     <string name="bluetooth_connect_required_desc">உங்கள் கேமரா சாதனத்தைக் கண்டறிந்து தொடர்புகொள்வதற்கு இந்தப் பயன்பாட்டிற்கு ஊடலை இணைப்பு இசைவு தேவை.</string>
     <string name="bluetooth_connect_grant_button">ஊடலை இசைவு வழங்கவும்</string>
     <string name="bluetooth_connect_permanently_denied">ஊடலை இசைவு நிரந்தரமாக மறுக்கப்பட்டது. ஆப்ச் அமைப்புகளைத் திறந்து, அனுமதிகள் → அருகிலுள்ள சாதனங்களுக்குச் சென்று, அனுமதியை கைமுறையாக வழங்கவும்.</string>
-    <string name="tip_jar">குறிப்பு குடுவை</string>
-    <string name="tip_jar_description">பயன்பாட்டை அனுபவிக்கிறீர்களா? இந்த ஆப்சை ஆப் ச்டோரில் வைத்திருக்க தேவைப்படும் அரத்திப்பழம், குமளிப்பழம் உருவாக்குபவர் திட்டக் கட்டணத்தை ($99/ஆண்டு) ஈடுகட்ட உதவிக்குறிப்புகள் உதவுகின்றன. இது முற்றிலும் விருப்பமானது — அகர உலக இடம் காட்டும் அமைப்பு (இடம் காட்டி) ஐப் பயன்படுத்தியதற்கு நன்றி! ❤️</string>
-    <string name="tip_jar_loading">ஏற்றுகிறது…</string>
-    <string name="tip_jar_thank_you">உங்கள் ஆதரவுக்கு மிக்க நன்றி!</string>
-    <string name="tip_jar_unavailable">உதவிக்குறிப்பு விருப்பங்கள் இப்போது கிடைக்கவில்லை.</string>
-    <string name="tip_jar_error_prefix">ஏதோ தவறாகிவிட்டது:</string>
-    <string name="tip_jar_dismiss">தள்ளுபடி</string>
-    <string name="donation_dialog_title">அகர GPSஐ அனுபவிக்கிறீர்களா?</string>
-    <string name="donation_dialog_message">உங்கள் புகைப்படம் எடுப்பதற்கு ஆப்ச் உதவினால், ஒரு சிறிய நன்கொடையானது வளர்ச்சியைத் தொடர உதவும். இது முற்றிலும் விருப்பமானது.</string>
-    <string name="donation_dialog_confirm">உதவி திட்டம்</string>
-    <string name="donation_dialog_dismiss">இப்போது இல்லை</string>
 </resources>

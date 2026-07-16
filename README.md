@@ -25,10 +25,6 @@ The current repository targets iOS only. It pairs with supported Sony cameras an
 As the project is open source, contributions are welcome. Check out the repo, open the iOS project, and create a Pull Request.
 If you wish to improve the translations, the project is also available on Weblate. Check it out [here](https://hosted.weblate.org/engage/alpha-gps/)
 
-If you want to contribute financially, consider supporting my work via [Buy Me A Coffee](https://buymeacoffee.com/wj8tism4dq)
-
-<a href="https://buymeacoffee.com/wj8tism4dq"><img width="244" height="54" alt="bmc-brand-logo" src="https://github.com/user-attachments/assets/59ffdcd5-d287-479f-b067-d97b67519691" /></a>
-
 
 ## How does it work?
 

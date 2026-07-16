@@ -225,7 +225,6 @@
     <string name="will_show_welcome">Will show welcome screen on next launch!</string>
     <string name="is_there_documenation">Is there any documentation?</string>
     <string name="is_there_documenation_answer">Yes! Please visit the Github page \nYou can also report issues with the App there or contact us via email:</string>
-    <string name="is_there_documenation_answer_coffee">If you like the app and want to support development, you can buy me a coffee ☕️</string>
     <string name="app_standby_title">Standby</string>
     <string name="app_standby_content">Waiting for camera to connect</string>
     <!-- Language settings -->
@@ -272,16 +271,5 @@
     <string name="bluetooth_connect_grant_button">Grant Bluetooth Permission</string>
     <string name="bluetooth_connect_permanently_denied">Bluetooth permission has been permanently denied. Please open App Settings, navigate to Permissions → Nearby devices, and grant the permission manually.</string>
     <!-- Tip Jar -->
-    <string name="tip_jar">Tip Jar</string>
-    <string name="tip_jar_description">Enjoying the app? Tips help cover the Apple Developer Program fee ($99/year) required to keep this app on the App Store. It's completely optional — thank you for using Alpha GPS! ❤️</string>
-    <string name="tip_jar_loading">Loading…</string>
-    <string name="tip_jar_thank_you">Thank you so much for your support!</string>
-    <string name="tip_jar_unavailable">Tip options are not available right now.</string>
-    <string name="tip_jar_error_prefix">Something went wrong:</string>
-    <string name="tip_jar_dismiss">Dismiss</string>
     <!-- Donation prompt -->
-    <string name="donation_dialog_title">Enjoying Alpha GPS?</string>
-    <string name="donation_dialog_message">If the app helps your photography, a small donation helps keep development going. It is completely optional.</string>
-    <string name="donation_dialog_confirm">Support project</string>
-    <string name="donation_dialog_dismiss">Not now</string>
 </resources>

@@ -4,31 +4,21 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -48,13 +38,6 @@ import cameragps.sharednew.generated.resources.enable_app_description
 import cameragps.sharednew.generated.resources.log_level
 import cameragps.sharednew.generated.resources.log_settings
 import cameragps.sharednew.generated.resources.settings
-import cameragps.sharednew.generated.resources.tip_jar
-import cameragps.sharednew.generated.resources.tip_jar_description
-import cameragps.sharednew.generated.resources.tip_jar_dismiss
-import cameragps.sharednew.generated.resources.tip_jar_error_prefix
-import cameragps.sharednew.generated.resources.tip_jar_loading
-import cameragps.sharednew.generated.resources.tip_jar_thank_you
-import cameragps.sharednew.generated.resources.tip_jar_unavailable
 import com.diamondedge.logging.LogLevel
 import com.sasch.cameragps.sharednew.ui.settings.SharedSettingsCard
 import com.sasch.cameragps.sharednew.ui.settings.SharedSettingsScreen
@@ -63,41 +46,21 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import platform.Foundation.NSLog
 
-private enum class IosLogLevel {
-    OFF,
-    ERROR,
-    WARN,
-    INFO,
-    DEBUG,
-}
-
 @Composable
 internal fun IosSettingsScreen(
     isAppEnabled: Boolean,
     autoScanEnabled: Boolean,
-    scrollToTipJarOnOpen: Boolean = false,
     onBackClick: () -> Unit,
-    onOpenHelp: () -> Unit,
     onAppEnabledChange: (Boolean) -> Unit,
     onAutoScanEnabledChange: (Boolean) -> Unit,
-    onShowWelcomeAgain: () -> Unit,
     onChangeLogLevel: (LogLevel) -> Unit,
-    onTipJarScrollConsumed: () -> Unit = {},
 ) {
     var selectedLogLevel by remember { mutableStateOf(LogLevel.valueOf(IosAppPreferences.getLogLevel())) }
-    var debugTapCounter by remember { mutableIntStateOf(0) }
-    val listState = rememberLazyListState()
-
-    LaunchedEffect(scrollToTipJarOnOpen) {
-        if (!scrollToTipJarOnOpen) return@LaunchedEffect
-        listState.animateScrollToItem(index = TIP_JAR_ITEM_INDEX, 1)
-        onTipJarScrollConsumed()
-    }
 
     SharedSettingsScreen(
         title = stringResource(Res.string.settings),
         onBackClick = onBackClick,
-        onTitleClick = { debugTapCounter++ },
+        onTitleClick = {},
         navigationIcon = {
             Icon(
                 painterResource(Res.drawable.arrow_back_24px),
@@ -106,7 +69,6 @@ internal fun IosSettingsScreen(
         },
     ) { paddingValues ->
         LazyColumn(
-            state = listState,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
@@ -142,52 +104,6 @@ internal fun IosSettingsScreen(
                     },
                 )
             }
-
-            item {
-                IosTipJarCard()
-            }
-
-            if (debugTapCounter >= 5) {
-                item {
-                    IosDebugCard()
-                }
-            }
-        }
-    }
-}
-
-private const val TIP_JAR_ITEM_INDEX = 2
-
-@Composable
-private fun IosDebugCard() {
-    var queued by remember { mutableStateOf(false) }
-
-    SharedSettingsCard(title = "Debug") {
-        Text(
-            text = "Internal debug actions",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        OutlinedButton(
-            onClick = {
-                IosAppPreferences.setForceDonationDialogOnNextAppStart(true)
-                queued = true
-            },
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(text = "Show donation dialog on next app start")
-        }
-
-        if (queued) {
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "Queued for next app start.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
-            )
         }
     }
 }
@@ -272,127 +188,6 @@ private fun IosLogLevelPlaceholderCard(
                     }
                 },
             )
-        }
-    }
-}
-
-@Composable
-private fun IosTipJarCard() {
-    val products by IosTipJarController.products.collectAsState()
-    val purchaseState by IosTipJarController.purchaseState.collectAsState()
-    val isLoadingProducts by IosTipJarController.isLoadingProducts.collectAsState()
-
-    LaunchedEffect(Unit) {
-        if (products.isEmpty() && !isLoadingProducts) {
-            IosTipJarController.fetchProducts()
-        }
-    }
-
-    SharedSettingsCard(title = stringResource(Res.string.tip_jar)) {
-        Text(
-            text = stringResource(Res.string.tip_jar_description),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        when {
-            // ── Purchase succeeded ──────────────────────────────────────────
-            purchaseState is TipPurchaseState.Success -> {
-                Text(
-                    text = stringResource(Res.string.tip_jar_thank_you),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                TextButton(onClick = { IosTipJarController.resetPurchaseState() }) {
-                    Text(stringResource(Res.string.tip_jar_dismiss))
-                }
-            }
-
-            // ── Purchase error ──────────────────────────────────────────────
-            purchaseState is TipPurchaseState.Error -> {
-                val msg = (purchaseState as TipPurchaseState.Error).message
-                Text(
-                    text = "${stringResource(Res.string.tip_jar_error_prefix)} $msg",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                )
-                TextButton(onClick = { IosTipJarController.resetPurchaseState() }) {
-                    Text(stringResource(Res.string.tip_jar_dismiss))
-                }
-            }
-
-            // ── Purchase in progress ────────────────────────────────────────
-            purchaseState is TipPurchaseState.Loading -> {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                    Text(
-                        text = stringResource(Res.string.tip_jar_loading),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-
-            // ── Fetching products ───────────────────────────────────────────
-            isLoadingProducts -> {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                    Text(
-                        text = stringResource(Res.string.tip_jar_loading),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-
-            // ── Products unavailable ────────────────────────────────────────
-            products.isEmpty() || !IosTipJarController.canMakePurchases() -> {
-                Text(
-                    text = stringResource(Res.string.tip_jar_unavailable),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-
-            // ── Tip buttons ─────────────────────────────────────────────────
-            else -> {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    products.forEach { product ->
-                        OutlinedButton(
-                            onClick = { IosTipJarController.purchase(product) },
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                contentColor = MaterialTheme.colorScheme.primary,
-                            ),
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    text = product.title,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
-                                Text(
-                                    text = product.formattedPrice,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                            }
-                        }
-                    }
-                }
-            }
         }
     }
 }

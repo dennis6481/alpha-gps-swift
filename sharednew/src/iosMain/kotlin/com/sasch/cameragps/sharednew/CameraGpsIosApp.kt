@@ -26,10 +26,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import cameragps.sharednew.generated.resources.Res
 import cameragps.sharednew.generated.resources.baseline_view_list_24
 import cameragps.sharednew.generated.resources.cancel_button
-import cameragps.sharednew.generated.resources.donation_dialog_confirm
-import cameragps.sharednew.generated.resources.donation_dialog_dismiss
-import cameragps.sharednew.generated.resources.donation_dialog_message
-import cameragps.sharednew.generated.resources.donation_dialog_title
 import cameragps.sharednew.generated.resources.further_help
 import cameragps.sharednew.generated.resources.header_device_list
 import cameragps.sharednew.generated.resources.info_24px
@@ -102,11 +98,8 @@ internal fun CameraGpsIosApp() {
             UIApplication.sharedApplication.applicationState == UIApplicationStateActive
         )
     }
-    var showDonationDialog by remember { mutableStateOf(false) }
     val pairingFailedDeviceName by bluetoothController.pairingFailedDevice.collectAsState()
     var showRequestPreciseAccuracyPermissionDialog by remember { mutableStateOf(false) }
-    var scrollToTipJarOnSettingsOpen by remember { mutableStateOf(false) }
-    var forceDonationDialogThisLaunch by remember { mutableStateOf(false) }
     var selectedDeviceIdentifier by remember { mutableStateOf<String?>(null) }
     // Where the back button of the troubleshooting guide returns to (it can be opened
     // from the help screen as well as from the device-list dialogs).
@@ -142,7 +135,6 @@ internal fun CameraGpsIosApp() {
                 VariableLogLevel(LogLevel.valueOf(IosAppPreferences.getLogLevel()))
             )
         )
-        forceDonationDialogThisLaunch = IosAppPreferences.consumeForceDonationDialogOnNextAppStart()
     }
 
     LaunchedEffect(lifecycleState) {
@@ -163,34 +155,6 @@ internal fun CameraGpsIosApp() {
             bluetoothController.startScan()
         } else {
             bluetoothController.stopScan()
-        }
-    }
-
-    LaunchedEffect(currentScreen, isAppInForeground, devices, showDonationDialog) {
-        if (SCREENSHOT_MODE || showDonationDialog) return@LaunchedEffect
-        if (
-            currentScreen == IosScreen.Devices &&
-            isAppInForeground &&
-            devices.isNotEmpty() &&
-            IosAppPreferences.donationHintLastShownDaysAgo(initialize = true) >= 30 &&
-            IosAppPreferences.donationHintShownTimes() < 1
-        ) {
-            IosAppPreferences.setDonationHintShownNow()
-            IosAppPreferences.increaseDonationHintShownTimes()
-            showDonationDialog = true
-        }
-    }
-
-    LaunchedEffect(
-        currentScreen,
-        isAppInForeground,
-        showDonationDialog,
-        forceDonationDialogThisLaunch
-    ) {
-        if (SCREENSHOT_MODE || showDonationDialog || !forceDonationDialogThisLaunch) return@LaunchedEffect
-        if (currentScreen == IosScreen.Devices && isAppInForeground) {
-            showDonationDialog = true
-            forceDonationDialogThisLaunch = false
         }
     }
 
@@ -293,9 +257,7 @@ internal fun CameraGpsIosApp() {
             IosSettingsScreen(
                 isAppEnabled = isAppEnabled,
                 autoScanEnabled = autoScanEnabled,
-                scrollToTipJarOnOpen = scrollToTipJarOnSettingsOpen,
                 onBackClick = { currentScreen = IosScreen.Devices },
-                onOpenHelp = { currentScreen = IosScreen.Help },
                 onAppEnabledChange = { enabled ->
                     isAppEnabled = enabled
                     IosAppPreferences.setAppEnabled(enabled)
@@ -307,16 +269,9 @@ internal fun CameraGpsIosApp() {
                     autoScanEnabled = enabled
                     IosAppPreferences.setAutoScanEnabled(enabled)
                 },
-                onShowWelcomeAgain = {
-                    IosAppPreferences.setShowWelcomeOnLaunch(true)
-                    currentScreen = IosScreen.Welcome
-                },
                 onChangeLogLevel = { level ->
                     KmLogging.setLoggers(DatabaseLogger(logRepository, VariableLogLevel(level)))
                 },
-                onTipJarScrollConsumed = {
-                    scrollToTipJarOnSettingsOpen = false
-                }
             )
         }
 
@@ -346,29 +301,6 @@ internal fun CameraGpsIosApp() {
         }
     }
 
-    if (showDonationDialog) {
-        AlertDialog(
-            onDismissRequest = { showDonationDialog = false },
-            title = { Text(text = stringResource(Res.string.donation_dialog_title)) },
-            text = { Text(text = stringResource(Res.string.donation_dialog_message)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showDonationDialog = false
-                        scrollToTipJarOnSettingsOpen = true
-                        currentScreen = IosScreen.Settings
-                    }
-                ) {
-                    Text(text = stringResource(Res.string.donation_dialog_confirm))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDonationDialog = false }) {
-                    Text(text = stringResource(Res.string.donation_dialog_dismiss))
-                }
-            }
-        )
-    }
     pairingFailedDeviceName?.let { failedDeviceName ->
         AlertDialog(
             onDismissRequest = { bluetoothController.clearPairingFailedDevice() },
@@ -408,7 +340,7 @@ internal fun CameraGpsIosApp() {
     }
     if (showRequestPreciseAccuracyPermissionDialog) {
         AlertDialog(
-            onDismissRequest = { showDonationDialog = false },
+            onDismissRequest = { showRequestPreciseAccuracyPermissionDialog = false },
             title = { Text(text = stringResource(Res.string.precise_location)) },
             text = { Text(text = stringResource(Res.string.open_settings_for_precise_location)) },
             confirmButton = {

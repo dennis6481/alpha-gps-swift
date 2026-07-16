@@ -160,7 +160,6 @@
     <string name="scanning_for_cameras">Analizar cámaras…</string>
     <string name="auto_scan">Analizar en pantalla abierta</string>
     <string name="auto_scan_description">Buscar automáticamente para cámaras cercanas cuando están visibles los dispositivos de pantalla</string>
-    <string name="donation_dialog_dismiss">No ahora</string>
     <string name="show_welcome_again_description">Vuelva a abrir el flujo de incorporación la próxima vez que se inicie la aplicación</string>
     <string name="event_sounds_title">Sonidos de eventos de transmisión</string>
     <string name="event_sounds_description">Reproducir sonidos breves para eventos de transmisión de cámara y GPS.</string>
@@ -208,7 +207,6 @@
     <string name="device_name_with_address">Nombre: %1$s (%2$s)</string>
     <string name="app_standby_title">En Espera</string>
     <string name="app_standby_content">Esperando que la cámara se conecte</string>
-    <string name="is_there_documenation_answer_coffee">Si le gusta la aplicación y desea apoyar el desarrollo, puede comprarme un café ☕️</string>
     <string name="quick_start_feature_description">En la siguiente pantalla, siga las instrucciones para emparejar su cámara. Una vez que está completado el emparejado, esta aplicación conectará automáticamente a su cámara e iniciará la transmisión de datos locales. Si no inicia inmediatamente, intente reiniciar su cámara.</string>
     <string name="always_on_quickstart_description">Si el modo de conexión por defecto no funciona, pude habilitar al modo Siempre Encendido tras emparejar su dispositivo. Toque el apunte del dispositivo en la pantalla principal y active el conmutador. Este modo puede utilizar una batería, pero solo transmite datos de ubicación cuando se conecta a la cámara.</string>
     <string name="notification_channel_name">Estado de transmisión</string>
@@ -218,16 +216,6 @@
     <string name="bluetooth_connect_required_desc">Esta aplicación requiere permisos de Conexión de Bluetooth para descubrir y comunicar con su dispositivo de cámara.</string>
     <string name="bluetooth_connect_grant_button">Concede Permisos de Bluetooth</string>
     <string name="bluetooth_connect_permanently_denied">Permisos de Bluetooth han sido denegados permanentemente. Abra los Ajustes de App, navegue a Permisos → Dispositivos cercanos, y conceda el permiso manualmente.</string>
-    <string name="tip_jar">Consejo Jar</string>
-    <string name="tip_jar_description">¿Te gusta la app? Las propinas ayudan a cubrir la cuota del Programa para Desarrolladores de Apple (99 $/año) necesaria para mantener esta app en la App Store. Es totalmente opcional. ¡Gracias por usar Alpha GPS! ❤️</string>
-    <string name="tip_jar_loading">Cargando…</string>
-    <string name="tip_jar_thank_you">¡Muchas gracias por su apoyo!</string>
-    <string name="tip_jar_unavailable">Justo ahora no están disponibles las opciones de consejo.</string>
-    <string name="tip_jar_error_prefix">Algo ha ido mal:</string>
-    <string name="tip_jar_dismiss">Despedir</string>
-    <string name="donation_dialog_title">¿Disfruta del GPS Alpha?</string>
-    <string name="donation_dialog_message">Si la aplicación le ayuda en su fotografía, una pequeña donación ayuda a continuar con el desarrollo. Esto es completamente opcional.</string>
-    <string name="donation_dialog_confirm">Apoyar proyecto</string>
     <string name="trigger_shutter">Disparador remoto</string>
     <string name="remote_feature_active">Conectado. Control remoto listo, toque el icono de la cámara para tomar una foto</string>
     <string name="remote_feature_inactive">Conectado. Desactivado de forma remota desde la cámara o la aplicación</string>
