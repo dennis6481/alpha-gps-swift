@@ -1,16 +1,8 @@
-import Combine
 import Foundation
 
-struct CameraRecord: Codable, Identifiable, Hashable {
-    let id: String
-    var name: String
-    var isDeviceEnabled: Bool
-    var isRemoteControlEnabled: Bool
-}
-
 @MainActor
-final class NativeAppStorage {
-    static let shared = NativeAppStorage()
+final class AppStorage {
+    static let shared = AppStorage()
 
     private let defaults = UserDefaults.standard
     private let recordsKey = "native.camera.records"
@@ -119,65 +111,5 @@ final class NativeAppStorage {
         }
         legacyKeys.forEach { defaults.removeObject(forKey: $0) }
         defaults.removeObject(forKey: recordsKey)
-    }
-}
-
-@MainActor
-final class NativeLogStore: ObservableObject {
-    static let shared = NativeLogStore()
-
-    @Published private(set) var lines: [String] = []
-
-    private let maxLines = 500
-    private let fileURL: URL
-
-    private init() {
-        let baseURL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? FileManager.default.temporaryDirectory
-        let directory = baseURL.appendingPathComponent("AlphaGPS", isDirectory: true)
-        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        fileURL = directory.appendingPathComponent("native-log.json")
-        load()
-    }
-
-    func debug(_ message: String) {
-        append(level: "DEBUG", message)
-    }
-
-    func info(_ message: String) {
-        append(level: "INFO", message)
-    }
-
-    func warning(_ message: String) {
-        append(level: "WARN", message)
-    }
-
-    func error(_ message: String) {
-        append(level: "ERROR", message)
-    }
-
-    func clear() {
-        lines = []
-        persist()
-    }
-
-    private func append(level: String, _ message: String) {
-        let formatter = ISO8601DateFormatter()
-        let line = "\(level) \(formatter.string(from: Date())) \(message)"
-        lines.append(line)
-        if lines.count > maxLines {
-            lines.removeFirst(lines.count - maxLines)
-        }
-        persist()
-    }
-
-    private func load() {
-        guard let data = try? Data(contentsOf: fileURL) else { return }
-        lines = (try? JSONDecoder().decode([String].self, from: data)) ?? []
-    }
-
-    private func persist() {
-        guard let data = try? JSONEncoder().encode(lines) else { return }
-        try? data.write(to: fileURL, options: .atomic)
     }
 }
