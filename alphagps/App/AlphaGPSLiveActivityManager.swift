@@ -1,3 +1,10 @@
+//
+//  AlphaGPSLiveActivityManager.swift
+//  alphagps
+//
+//  Created by Rui Ma on 16/07/2026.
+//
+
 import ActivityKit
 import Foundation
 

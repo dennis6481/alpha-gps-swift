@@ -1,3 +1,10 @@
+//
+//  HelpScreen.swift
+//  alphagps
+//
+//  Created by Rui Ma on 16/07/2026.
+//
+
 import SwiftUI
 
 struct HelpScreen: View {
@@ -6,7 +13,7 @@ struct HelpScreen: View {
     private let faqItems: [(question: String, answer: String)] = [
         (
             "Is there documentation?",
-            "See the GitHub README for setup details and the project website for release notes. You can also contact saschl.ra@web.de."
+            "See the GitHub README for setup details and use the repository issue tracker for questions or bug reports."
         ),
         (
             "How about privacy?",
@@ -22,7 +29,7 @@ struct HelpScreen: View {
         ),
         (
             "Why does the app ask for permissions?",
-            "Bluetooth keeps the camera connection alive. Location is required so the native iOS sender can transmit GPS coordinates."
+            "Bluetooth is required to discover and communicate with the camera. Location is required to transmit GPS coordinates."
         ),
         (
             "How do I improve GPS accuracy?",

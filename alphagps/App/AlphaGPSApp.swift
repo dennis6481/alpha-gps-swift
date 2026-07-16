@@ -1,8 +1,9 @@
 //
 //  AlphaGPSApp.swift
-//  iosApp
+//  alphagps
 //
 //  Created by Sascha Rudolf on 16.03.26.
+//  Modified by Rui Ma on 16/07/2026.
 //
 
 import SwiftUI

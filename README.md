@@ -1,35 +1,49 @@
-<a href="https://hosted.weblate.org/engage/alpha-gps/">
-<img src="https://hosted.weblate.org/widget/alpha-gps/svg-badge.svg" alt="Übersetzungsstatus" />
-</a>
-
+# Alpha GPS
 
 ## What is it?
 
-App for transmitting location data to Sony cameras. I was fed up with the official app and found a python script (https://github.com/anoulis/sony_camera_bluetooth_external_gps) that got the protocol right, so I thought let's make a better app.
+Alpha GPS transfers location data from an iPhone to compatible Sony cameras for live geotagging.
 
-Also big thanks to https://github.com/mlapaglia/AlphaSync which provided insights into how to enable the functionality for devices that use the Sony creators's app instead of Imaging Edge.
+This project is an iOS adaptation of [Saschl/alpha-gps](https://github.com/Saschl/alpha-gps). It has been extensively rewritten in Swift with a native iOS architecture, user interface, and platform-specific implementation.
 
-The current repository targets iOS only. It pairs with supported Sony cameras and transfers GPS coordinates from your iPhone to the camera for live geotagging.
+This project is independently maintained and is not affiliated with or officially endorsed by the original project or its author. It is also not an official Sony app.
+
+The Swift implementation retains the project's geotagging purpose and protocol knowledge. The original project credits [sony_camera_bluetooth_external_gps](https://github.com/anoulis/sony_camera_bluetooth_external_gps) for Bluetooth protocol research and [AlphaSync](https://github.com/mlapaglia/AlphaSync) for compatibility insights for cameras that use Sony Creators' App rather than Imaging Edge.
 
 ## How to install?
 
+Out of respect for the original project's copyright and attribution, this independently maintained Swift rewrite will not be distributed through the App Store. Clone this repository and build it locally with Xcode instead. The original author's Alpha GPS app remains available on the [App Store](https://apps.apple.com/us/app/alpha-gps-geotagging/id6760982303).
 
-<a href="https://apps.apple.com/us/app/alpha-gps-geotagging/id6760982303"><img width="200" alt="Download_on_the_App_Store_Badge_US" src="Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"/></a>
-  
+1. Clone the repository:
+
+   ```bash
+   git clone git@github.com:dennis6481/alpha-gps-swift.git
+   cd alpha-gps-swift
+   ```
+
+2. Open [alphagps.xcodeproj](alphagps.xcodeproj) in Xcode.
+3. Select the `alphagps` target and choose your Development Team under **Signing & Capabilities**.
+4. If Xcode cannot provision the default Bundle Identifier for your team, use a unique identifier for the app target. If you build the widget extension too, give it a matching unique identifier under the same app identifier prefix.
+5. Connect an iPhone, select it as the run destination, then build and run.
+6. Grant Bluetooth access when requested. For background geotagging, grant location access and enable **Precise Location**; iOS may require **Always** location access for background operation.
+
+The project deployment target is iOS 18.0. A simulator can be used to inspect the interface, but a physical iPhone and a compatible camera are required to test Bluetooth discovery, pairing, camera transfer, background behavior, and real location updates.
 
 ## How can I contribute?
-As the project is open source, contributions are welcome. Check out the repo, open the iOS project, and create a Pull Request.
-If you wish to improve the translations, the project is also available on Weblate. Check it out [here](https://hosted.weblate.org/engage/alpha-gps/)
+
+As the project is open source, contributions are welcome. Check out the repository, open `alphagps.xcodeproj`, and create a Pull Request.
 
 
 ## How does it work?
 
 ### Associate the device
-- Make sure you grant the app the needed permissions. Background location is important so that the app runs properly when the phone is not in use.
-- Select Start and follow the instructions. Make sure Bluetooth is turned on and the camera is in coupling mode (if it was not coupled before already, then this step is not necessary). The app should prompt you to bond the device if needed.
-- After selecting the device, it should appear on the list of associated devices and will start transmitting the location data.
-- When turning off the camera, the transmission will stop and the app will release any active connection resources.
-- Check the logs if any issues are found and post them here.
+
+- Enable Bluetooth-based location linking on the camera, turn on Bluetooth on the iPhone, and grant the requested permissions.
+- Complete onboarding, then place the camera in pairing mode if it has not been paired before.
+- Select the camera from **Nearby Cameras**. Once the connection and camera handshake complete, it is saved and location transfer begins.
+- When Live Activities are enabled in iOS, Alpha GPS also shows its current state on the Lock Screen and, on supported iPhones, in the Dynamic Island: no saved camera, waiting for a saved camera, connected, or off. This is a status display only; it does not keep the app or camera connection alive.
+- When the camera turns off or is unavailable, active transfer stops and the app releases the active connection resources. iOS controls when background work can run.
+- Review the in-app **Logs** screen when troubleshooting. Logs remain on the device; include only relevant, reviewed details when opening an issue.
 
 ## It doesn't work!
 
@@ -41,14 +55,17 @@ For troubleshooting you can try the following steps.
 - Confirm that Precise Location is enabled if geotag accuracy seems off
 
 ### Still no luck?
-- Feel free to open an issue here on Github and paste the logs if possible (accessible from the main screen by clicking on the icon with the three lines). I will take a look then
+
+- Open an issue in this repository with the camera model, iOS version, and relevant reviewed log lines.
 
 ## Which cameras are supported?
 
-- All cameras that are supported by the Imaging Edge and Creators' app should also be supported. Reports are welcome, as I do not own all cameras ;) A6400 and ZV-E10 are confirmed working.
+- Cameras need to expose Sony's Bluetooth location-linking protocol. Compatibility varies by model and configuration, and this project does not claim exhaustive model coverage. Please report successful and unsuccessful camera models.
 
+## Privacy
 
-<img width="242" height="512" alt="unnamed (1)" src="https://github.com/user-attachments/assets/0ee0e403-70a1-431c-bb68-99ddf03b95c3" />
+Alpha GPS processes location only to send it directly to the connected camera over Bluetooth. It has no app server, analytics SDK, advertising SDK, or crash-reporting SDK. See [privacy.md](privacy.md) for the data processed and stored locally, as well as the purpose of Bluetooth and background location access.
 
-<img width="242" height="512" alt="unnamed (3)" src="https://github.com/user-attachments/assets/7acf30f5-3bbd-4d66-a5c0-bd779c47ccc8" />
-<img width="242" height="512" alt="unnamed (4)" src="https://github.com/user-attachments/assets/60c69256-10be-4422-8864-525b146d174f" />
+## License
+
+This repository is distributed under the [GNU General Public License v3.0](LICENSE). The original project and other contributors retain rights in their respective work; keep applicable notices and make GPL-covered source available when distributing modified versions.

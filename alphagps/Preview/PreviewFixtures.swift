@@ -1,3 +1,10 @@
+//
+//  PreviewFixtures.swift
+//  alphagps
+//
+//  Created by Rui Ma on 16/07/2026.
+//
+
 extension DeviceRow {
     static let previewConnectedDevice = DeviceRow(
         id: "preview-connected-camera",

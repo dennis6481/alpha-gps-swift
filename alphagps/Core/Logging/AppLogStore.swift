@@ -1,3 +1,10 @@
+//
+//  AppLogStore.swift
+//  alphagps
+//
+//  Created by Rui Ma on 16/07/2026.
+//
+
 import Combine
 import Foundation
 
