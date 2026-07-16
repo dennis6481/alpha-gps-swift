@@ -11,10 +11,6 @@ Also big thanks to https://github.com/mlapaglia/AlphaSync which provided insight
 
 The current repository targets iOS only. It pairs with supported Sony cameras and transfers GPS coordinates from your iPhone to the camera for live geotagging.
 
-> [!NOTE]
-> I will move and add documentation to the new webpage at https://alphagps.app in the future
-
-
 ## How to install?
 
 

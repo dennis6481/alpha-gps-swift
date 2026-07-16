@@ -1,11 +1,4 @@
-*.iml
-.gradle
-.idea/
 .DS_Store
-/build
-/release
-.kotlin
-sharednew/build
 
 # Sentry Config File
 sentry.properties
@@ -72,5 +65,3 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
-
-PLAN.md
