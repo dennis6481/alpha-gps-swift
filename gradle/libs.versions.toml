@@ -17,6 +17,7 @@ kotlinxDatetime = "0.8.0"
 components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "componentsResources" }
 logging = { module = "com.diamondedge:logging", version.ref = "logging" }
 navigationevent = { module = "androidx.navigationevent:navigationevent", version.ref = "navigationeventVersion" }
+navigationevent-compose = { module = "androidx.navigationevent:navigationevent-compose", version.ref = "navigationeventVersion" }
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }

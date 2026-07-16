@@ -35,6 +35,7 @@ kotlin {
                 implementation(libs.compose.foundation.multiplatform)
                 implementation(libs.compose.material3.multiplatform)
                 implementation(libs.navigationevent)
+                implementation(libs.navigationevent.compose)
                 implementation(libs.androidx.room.runtime)
                 implementation(libs.components.resources)
                 implementation(libs.androidx.sqlite.bundled)
