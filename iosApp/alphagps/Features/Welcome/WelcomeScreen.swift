@@ -16,11 +16,11 @@ struct WelcomeScreen: View {
 
                 FeatureCard(
                     title: "Pair and reconnect",
-                    description: "Reconnect to saved cameras quickly and keep Bluetooth restoration in the shared Kotlin stack."
+                    description: "Reconnect to saved cameras quickly and let iOS restore Bluetooth sessions when the camera returns."
                 )
                 FeatureCard(
                     title: "Continuous GPS sync",
-                    description: "The Kotlin session orchestrator keeps location transfer and remote-status handling consistent."
+                    description: "The native iOS session engine keeps location transfer and remote-status handling consistent."
                 )
                 FeatureCard(
                     title: "Device-level control",

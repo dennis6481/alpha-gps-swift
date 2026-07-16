@@ -1,5 +1,4 @@
 import Combine
-import sharedKit
 
 struct DeviceRow: Identifiable, Hashable {
     let id: String
@@ -24,17 +23,6 @@ struct DeviceRow: Identifiable, Hashable {
         self.isTransmissionActive = isTransmissionActive
         self.isRemoteFeatureActive = isRemoteFeatureActive
     }
-
-    init(snapshot: IosSwiftDeviceSnapshot) {
-        self.init(
-            id: snapshot.identifier,
-            name: snapshot.name,
-            isConnected: snapshot.isConnected,
-            isSaved: snapshot.isSaved,
-            isTransmissionActive: snapshot.isTransmissionActive,
-            isRemoteFeatureActive: snapshot.isRemoteFeatureActive
-        )
-    }
 }
 
 struct SettingsState {
@@ -54,15 +42,6 @@ struct SettingsState {
         self.logLevel = logLevel
         self.availableLogLevels = availableLogLevels
     }
-
-    init(snapshot: IosSwiftSettingsSnapshot) {
-        self.init(
-            isAppEnabled: snapshot.isAppEnabled,
-            isAutoScanEnabled: snapshot.isAutoScanEnabled,
-            logLevel: snapshot.logLevel,
-            availableLogLevels: snapshot.availableLogLevels as? [String] ?? []
-        )
-    }
 }
 
 @MainActor
@@ -74,106 +53,74 @@ final class AlphaGPSAppModel: ObservableObject {
     @Published var pairingFailedDeviceName: String?
     @Published var showPreciseLocationAlert = false
 
-    private var devicesToken: IosObservationToken?
-    private var pairingToken: IosObservationToken?
-    private var logsToken: IosObservationToken?
-    private var isDevicesScreenVisible = false
-    private var isForeground = true
+    private let service = CameraConnectionService.shared
+    private var cancellables: Set<AnyCancellable> = []
 
     init() {
-        let snapshot = IosSwiftUiBridge.shared.settingsSnapshot()
-        settings = SettingsState(snapshot: snapshot)
-        showWelcome = snapshot.showWelcomeOnLaunch
-        startObservers()
-    }
-
-    deinit {
-        devicesToken?.cancel()
-        pairingToken?.cancel()
-        logsToken?.cancel()
+        service.ensureInitialized()
+        devices = service.devices
+        logs = service.logs
+        settings = service.settings
+        showWelcome = service.showWelcome
+        pairingFailedDeviceName = service.pairingFailedDeviceName
+        showPreciseLocationAlert = service.showPreciseLocationAlert
+        bindService()
     }
 
     func completeWelcome() {
-        IosSwiftUiBridge.shared.completeWelcome()
-        showWelcome = false
-        setDevicesScreenVisible(true)
+        service.completeWelcome()
     }
 
     func setDevicesScreenVisible(_ visible: Bool) {
-        isDevicesScreenVisible = visible
-        syncScanning()
+        service.setDevicesScreenVisible(visible)
     }
 
     func setForeground(_ foreground: Bool) {
-        isForeground = foreground
-        if foreground && !IosSwiftUiBridge.shared.hasPreciseAccuracyAuthorization() {
-            showPreciseLocationAlert = true
-        }
-        syncScanning()
+        service.setForeground(foreground)
     }
 
     func dismissPreciseLocationAlert() {
-        showPreciseLocationAlert = false
+        service.dismissPreciseLocationAlert()
     }
 
     func dismissPairingFailure() {
-        pairingFailedDeviceName = nil
-        IosSwiftUiBridge.shared.clearPairingFailure()
+        service.dismissPairingFailure()
     }
 
     func setAppEnabled(_ enabled: Bool) {
-        settings.isAppEnabled = enabled
-        IosSwiftUiBridge.shared.setAppEnabled(enabled: enabled)
-        syncScanning()
+        service.setAppEnabled(enabled)
     }
 
     func setAutoScanEnabled(_ enabled: Bool) {
-        settings.isAutoScanEnabled = enabled
-        IosSwiftUiBridge.shared.setAutoScanEnabled(enabled: enabled)
-        syncScanning()
+        service.setAutoScanEnabled(enabled)
     }
 
     func setLogLevel(_ level: String) {
-        settings.logLevel = level
-        IosSwiftUiBridge.shared.setLogLevel(level: level)
+        service.setLogLevel(level)
     }
 
     func confirmConnect(_ device: DeviceRow) {
-        IosSwiftUiBridge.shared.connect(identifier: device.id) { _ in }
+        service.connect(device)
     }
 
     func forget(_ device: DeviceRow) {
-        IosSwiftUiBridge.shared.forgetDevice(identifier: device.id) {}
+        service.forget(device)
     }
 
     func triggerAction(for device: DeviceRow) {
-        guard device.isConnected else { return }
-        _ = IosSwiftUiBridge.shared.triggerShutterSequence(identifier: device.id)
+        service.triggerAction(for: device)
     }
 
     func clearLogs() {
-        IosSwiftUiBridge.shared.clearLogs()
+        service.clearLogs()
     }
 
-    private func startObservers() {
-        devicesToken = IosSwiftUiBridge.shared.observeDevices { [weak self] devices in
-            guard let self else { return }
-            self.devices = (devices as? [IosSwiftDeviceSnapshot] ?? []).map(DeviceRow.init)
-        }
-
-        pairingToken = IosSwiftUiBridge.shared.observePairingFailedDevice { [weak self] deviceName in
-            self?.pairingFailedDeviceName = deviceName
-        }
-
-        logsToken = IosSwiftUiBridge.shared.observeLogs { [weak self] lines in
-            self?.logs = lines as? [String] ?? []
-        }
-    }
-
-    private func syncScanning() {
-        IosSwiftUiBridge.shared.updateScanning(
-            isDevicesScreenVisible: isDevicesScreenVisible,
-            isForeground: isForeground
-        )
+    private func bindService() {
+        service.$devices.assign(to: &$devices)
+        service.$logs.assign(to: &$logs)
+        service.$settings.assign(to: &$settings)
+        service.$showWelcome.assign(to: &$showWelcome)
+        service.$pairingFailedDeviceName.assign(to: &$pairingFailedDeviceName)
+        service.$showPreciseLocationAlert.assign(to: &$showPreciseLocationAlert)
     }
 }

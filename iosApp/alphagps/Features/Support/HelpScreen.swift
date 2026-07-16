@@ -22,7 +22,7 @@ struct HelpScreen: View {
         ),
         (
             "Why does the app ask for permissions?",
-            "Bluetooth keeps the camera connection alive. Location is required so the shared Kotlin location sender can transmit GPS coordinates."
+            "Bluetooth keeps the camera connection alive. Location is required so the native iOS sender can transmit GPS coordinates."
         ),
         (
             "How do I improve GPS accuracy?",
@@ -36,7 +36,7 @@ struct HelpScreen: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("About Alpha GPS")
                         .font(.headline)
-                    Text("Open-source Sony camera geotagging for iPhone, backed by the same Kotlin BLE and database core used across the project.")
+                    Text("Open-source Sony camera geotagging for iPhone, backed by a native iOS Bluetooth and location engine.")
                         .foregroundStyle(.secondary)
                 }
                 .padding(.vertical, 4)

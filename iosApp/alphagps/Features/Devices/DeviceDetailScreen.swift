@@ -1,63 +1,35 @@
 import Combine
 import SwiftUI
-import sharedKit
-
-struct DeviceDetailState {
-    var isDeviceEnabled: Bool
-    var isRemoteControlEnabled: Bool
-
-    init(isDeviceEnabled: Bool = true, isRemoteControlEnabled: Bool = false) {
-        self.isDeviceEnabled = isDeviceEnabled
-        self.isRemoteControlEnabled = isRemoteControlEnabled
-    }
-
-    init(snapshot: IosSwiftDeviceDetailSnapshot) {
-        self.init(
-            isDeviceEnabled: snapshot.isDeviceEnabled,
-            isRemoteControlEnabled: snapshot.isRemoteControlEnabled
-        )
-    }
-}
 
 @MainActor
 final class DeviceDetailModel: ObservableObject {
     @Published var state = DeviceDetailState()
 
     let device: DeviceRow
+    private let service = CameraConnectionService.shared
 
     init(device: DeviceRow) {
         self.device = device
     }
 
     func load() {
-        IosSwiftUiBridge.shared.loadDeviceDetail(
-            identifier: device.id,
-            deviceName: device.name
-        ) { [weak self] snapshot in
-            self?.state = DeviceDetailState(snapshot: snapshot)
-        }
+        state = service.loadDeviceDetail(identifier: device.id, deviceName: device.name)
     }
 
     func setDeviceEnabled(_ enabled: Bool) {
-        state.isDeviceEnabled = enabled
-        IosSwiftUiBridge.shared.setDeviceEnabled(
+        state = service.setDeviceEnabled(
             identifier: device.id,
             deviceName: device.name,
             enabled: enabled
-        ) { [weak self] snapshot in
-            self?.state = DeviceDetailState(snapshot: snapshot)
-        }
+        )
     }
 
     func setRemoteControlEnabled(_ enabled: Bool) {
-        state.isRemoteControlEnabled = enabled
-        IosSwiftUiBridge.shared.setRemoteControlEnabled(
+        state = service.setRemoteControlEnabled(
             identifier: device.id,
             deviceName: device.name,
             enabled: enabled
-        ) { [weak self] snapshot in
-            self?.state = DeviceDetailState(snapshot: snapshot)
-        }
+        )
     }
 }
 

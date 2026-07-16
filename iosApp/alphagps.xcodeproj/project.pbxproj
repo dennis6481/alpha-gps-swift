@@ -73,7 +73,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 2BE082D72F6824520077F638 /* Build configuration list for PBXNativeTarget "alphagps" */;
 			buildPhases = (
-				682639DCA5279ABBB177AF06 /* Compile Kotlin */,
 				2BE082C82F6824510077F638 /* Sources */,
 				2BE082C92F6824510077F638 /* Frameworks */,
 				2BE082CA2F6824510077F638 /* Resources */,
@@ -135,24 +134,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		682639DCA5279ABBB177AF06 /* Compile Kotlin */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			name = "Compile Kotlin";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n./gradlew :sharednew:embedAndSignAppleFrameworkForXcode\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		2BE082C82F6824510077F638 /* Sources */ = {
@@ -306,7 +287,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Alpha GPS";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "This app needs access to Bluetooth to connect to your cameras and transmit location data for geotagging your photos.";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Alpha GPS uses Bluetooth to discover and connect to your Sony camera for live geotagging and remote control.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "This app uses your location to send GPS coordinates to your connected camera, enabling automatic geotagging of your photos, even when the phone is locked. Select \"Always\" to enable geotagging in the background.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This app needs constant access to location services to send GPS coordinates to your connected camera, enabling automatic geotagging of your photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -354,7 +335,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Alpha GPS";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "This app needs access to Bluetooth to connect to your cameras and transmit location data for geotagging your photos.";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Alpha GPS uses Bluetooth to discover and connect to your Sony camera for live geotagging and remote control.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "This app uses your location to send GPS coordinates to your connected camera, enabling automatic geotagging of your photos, even when the phone is locked. Select \"Always\" to enable geotagging in the background.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This app needs constant access to location services to send GPS coordinates to your connected camera, enabling automatic geotagging of your photos.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

@@ -16,7 +16,7 @@ struct LogsScreen: View {
                         .foregroundStyle(.secondary)
                     Text("No Logs Yet")
                         .font(.headline)
-                    Text("Runtime logs from the shared Kotlin stack will appear here.")
+                    Text("Runtime logs from the native iOS Bluetooth stack will appear here.")
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
