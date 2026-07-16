@@ -1,21 +1,4 @@
-*.iml
-.gradle
-/local.properties
-.idea/
 .DS_Store
-/build
-/release
-/captures
-.externalNativeBuild
-.cxx
-local.properties
-*.aab
-*.apk
-.kotlin
-shared/build
-
-# Sentry Config File
-sentry.properties
 
 # Xcode
 #
@@ -79,3 +62,4 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+*.code-workspace
