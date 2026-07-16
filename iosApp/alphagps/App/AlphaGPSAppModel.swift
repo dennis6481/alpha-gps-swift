@@ -54,6 +54,7 @@ final class AlphaGPSAppModel: ObservableObject {
     @Published var showPreciseLocationAlert = false
 
     private let service = CameraConnectionService.shared
+    private let liveActivityManager = AlphaGPSLiveActivityManager.shared
     private var cancellables: Set<AnyCancellable> = []
 
     init() {
@@ -65,6 +66,7 @@ final class AlphaGPSAppModel: ObservableObject {
         pairingFailedDeviceName = service.pairingFailedDeviceName
         showPreciseLocationAlert = service.showPreciseLocationAlert
         bindService()
+        syncLiveActivity()
     }
 
     func completeWelcome() {
@@ -122,5 +124,21 @@ final class AlphaGPSAppModel: ObservableObject {
         service.$showWelcome.assign(to: &$showWelcome)
         service.$pairingFailedDeviceName.assign(to: &$pairingFailedDeviceName)
         service.$showPreciseLocationAlert.assign(to: &$showPreciseLocationAlert)
+
+        service.$devices
+            .sink { [weak self] _ in
+                self?.syncLiveActivity()
+            }
+            .store(in: &cancellables)
+
+        service.$settings
+            .sink { [weak self] _ in
+                self?.syncLiveActivity()
+            }
+            .store(in: &cancellables)
+    }
+
+    private func syncLiveActivity() {
+        liveActivityManager.sync(settings: service.settings, devices: service.devices)
     }
 }

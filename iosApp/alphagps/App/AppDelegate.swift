@@ -8,4 +8,8 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         CameraConnectionService.shared.ensureInitialized()
         return true
     }
+
+    func applicationWillTerminate(_ application: UIApplication) {
+        AlphaGPSLiveActivityManager.shared.endImmediately(reason: "App stopped")
+    }
 }

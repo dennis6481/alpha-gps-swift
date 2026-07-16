@@ -28,25 +28,7 @@ struct RootView: View {
                         onTriggerAction: model.triggerAction(for:),
                         onDelete: model.forget
                     )
-                    .navigationDestination(for: Route.self) { route in
-                        switch route {
-                        case .settings:
-                            SettingsScreen(
-                                settings: model.settings,
-                                onSetAppEnabled: model.setAppEnabled,
-                                onSetAutoScanEnabled: model.setAutoScanEnabled,
-                                onSetLogLevel: model.setLogLevel
-                            )
-                        case .help:
-                            HelpScreen(onOpenTroubleshooting: { path.append(.troubleshooting) })
-                        case .troubleshooting:
-                            TroubleshootingScreen()
-                        case .logs:
-                            LogsScreen(lines: model.logs, onClear: model.clearLogs)
-                        case .deviceDetail(let device):
-                            DeviceDetailScreen(device: device)
-                        }
-                    }
+                    .navigationDestination(for: Route.self, destination: destinationView)
                 }
             }
         }
@@ -107,4 +89,8 @@ struct RootView: View {
     private func syncVisibleState() {
         model.setDevicesScreenVisible(!model.showWelcome && path.isEmpty)
     }
+}
+
+#Preview {
+    RootView()
 }

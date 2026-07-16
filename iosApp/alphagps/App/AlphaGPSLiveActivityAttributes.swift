@@ -1,8 +1,8 @@
 import ActivityKit
 import Foundation
 
-struct AlphaGPSLiveActivityAttributes: ActivityAttributes {
-    struct ContentState: Codable, Hashable {
+nonisolated struct AlphaGPSLiveActivityAttributes: ActivityAttributes, Sendable {
+    struct ContentState: Codable, Hashable, Sendable {
         var status: String
         var title: String
         var subtitle: String

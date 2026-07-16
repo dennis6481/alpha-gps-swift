@@ -9,8 +9,8 @@ import ActivityKit
 import SwiftUI
 import WidgetKit
 
-struct AlphaGPSLiveActivityAttributes: ActivityAttributes {
-    struct ContentState: Codable, Hashable {
+nonisolated struct AlphaGPSLiveActivityAttributes: ActivityAttributes, Sendable {
+    struct ContentState: Codable, Hashable, Sendable {
         var status: String
         var title: String
         var subtitle: String
@@ -24,40 +24,66 @@ struct AlphaGPSLiveActivityAttributes: ActivityAttributes {
 struct alphagps_widgetLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: AlphaGPSLiveActivityAttributes.self) { context in
-            LockScreenLiveActivityView(state: context.state)
+            LockScreenLiveActivityView(state: displayState(for: context))
                 .activityBackgroundTint(Color(.systemBackground))
                 .activitySystemActionForegroundColor(.primary)
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    StatusHeader(state: context.state)
+                    AppLogoMark(status: displayState(for: context).status, size: 30)
+                        .padding(.leading, 6)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     Text("GPS")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
+                        .padding(.trailing, 6)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(context.state.subtitle)
+                        Text(displayState(for: context).title)
+                            .font(.headline)
+                            .lineLimit(1)
+                        Text(displayState(for: context).subtitle)
                             .font(.caption)
-                            .lineLimit(2)
-                        Text(context.state.lastUpdateText)
-                            .font(.caption2)
                             .foregroundStyle(.secondary)
+                            .lineLimit(2)
+                        if !displayState(for: context).cameraName.isEmpty {
+                            Text(displayState(for: context).cameraName)
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 14)
+                    .padding(.top, 4)
                 }
             } compactLeading: {
-                StatusDot(status: context.state.status)
+                AppLogoMark(status: displayState(for: context).status)
             } compactTrailing: {
-                Text(compactLabel(for: context.state.status))
+                Text(compactLabel(for: displayState(for: context).status))
                     .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(minWidth: 22)
             } minimal: {
-                StatusDot(status: context.state.status)
+                AppLogoMark(status: displayState(for: context).status)
             }
-            .keylineTint(statusColor(for: context.state.status))
+            .keylineTint(statusColor(for: displayState(for: context).status))
         }
     }
+}
+
+private func displayState(for context: ActivityViewContext<AlphaGPSLiveActivityAttributes>) -> AlphaGPSLiveActivityAttributes.ContentState {
+    guard context.isStale else { return context.state }
+
+    return AlphaGPSLiveActivityAttributes.ContentState(
+        status: "off",
+        title: "App stopped",
+        subtitle: "Tap to resume",
+        cameraName: "",
+        lastUpdateText: ""
+    )
 }
 
 private struct LockScreenLiveActivityView: View {
@@ -65,8 +91,7 @@ private struct LockScreenLiveActivityView: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            StatusDot(status: state.status)
-                .frame(width: 14, height: 14)
+            AppLogoMark(status: state.status, size: 36)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(state.title)
@@ -85,26 +110,9 @@ private struct LockScreenLiveActivityView: View {
             }
 
             Spacer(minLength: 8)
-
-            Text(state.lastUpdateText)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
         }
-        .padding(.vertical, 6)
-    }
-}
-
-private struct StatusHeader: View {
-    let state: AlphaGPSLiveActivityAttributes.ContentState
-
-    var body: some View {
-        HStack(spacing: 6) {
-            StatusDot(status: state.status)
-            Text(state.title)
-                .font(.caption.weight(.semibold))
-                .lineLimit(1)
-        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
     }
 }
 
@@ -117,6 +125,33 @@ private struct StatusDot: View {
     }
 }
 
+private struct AppLogoMark: View {
+    let status: String
+    var size: CGFloat = 24
+
+    private var badgeSize: CGFloat {
+        max(7, size * 0.28)
+    }
+
+    var body: some View {
+        Image("AppLogoSmall")
+            .resizable()
+            .scaledToFit()
+            .frame(width: size - 2, height: size - 2)
+            .clipShape(RoundedRectangle(cornerRadius: max(5, size * 0.18), style: .continuous))
+            .overlay(alignment: .bottomTrailing) {
+                Circle()
+                    .fill(statusColor(for: status))
+                    .frame(width: badgeSize, height: badgeSize)
+                    .overlay {
+                        Circle()
+                            .stroke(Color.primary.opacity(0.75), lineWidth: 1)
+                    }
+            }
+            .frame(width: size, height: size)
+    }
+}
+
 private func statusColor(for status: String) -> Color {
     switch status {
     case "connected":
@@ -125,6 +160,8 @@ private func statusColor(for status: String) -> Color {
         return .blue
     case "setup":
         return .orange
+    case "off":
+        return .red
     default:
         return .secondary
     }
@@ -135,7 +172,7 @@ private func compactLabel(for status: String) -> String {
     case "connected":
         return "On"
     case "waiting":
-        return "Wait"
+        return "Pending"
     case "setup":
         return "Set"
     default:
@@ -154,9 +191,9 @@ extension AlphaGPSLiveActivityAttributes.ContentState {
         AlphaGPSLiveActivityAttributes.ContentState(
             status: "waiting",
             title: "Waiting for camera",
-            subtitle: "Open a saved Sony camera to connect",
+            subtitle: "Turn on a saved camera to connect",
             cameraName: "",
-            lastUpdateText: "Updated 10:24"
+            lastUpdateText: ""
         )
     }
 
@@ -166,7 +203,7 @@ extension AlphaGPSLiveActivityAttributes.ContentState {
             title: "Camera connected",
             subtitle: "Sending location to ILCE-7CM2",
             cameraName: "ILCE-7CM2",
-            lastUpdateText: "Updated 10:25"
+            lastUpdateText: ""
         )
     }
 }
