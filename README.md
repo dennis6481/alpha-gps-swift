@@ -23,7 +23,7 @@ Out of respect for the original project's copyright and attribution, this indepe
 
 2. Open [alphagps.xcodeproj](alphagps.xcodeproj) in Xcode.
 3. Select the `alphagps` target and choose your Development Team under **Signing & Capabilities**.
-4. If Xcode cannot provision the default Bundle Identifier for your team, use a unique identifier for the app target. If you build the widget extension too, give it a matching unique identifier under the same app identifier prefix.
+4. If Xcode cannot provision the default Bundle Identifier for your team, use a unique identifier for the app target.
 5. Connect an iPhone, select it as the run destination, then build and run.
 6. Grant Bluetooth access when requested. For background geotagging, grant location access and enable **Precise Location**; iOS may require **Always** location access for background operation.
 
@@ -41,8 +41,10 @@ As the project is open source, contributions are welcome. Check out the reposito
 - Enable Bluetooth-based location linking on the camera, turn on Bluetooth on the iPhone, and grant the requested permissions.
 - Complete onboarding, then place the camera in pairing mode if it has not been paired before.
 - Select the camera from **Nearby Cameras**. Once the connection and camera handshake complete, it is saved and location transfer begins.
-- When Live Activities are enabled in iOS, Alpha GPS also shows its current state on the Lock Screen and, on supported iPhones, in the Dynamic Island: no saved camera, waiting for a saved camera, connected, or off. This is a status display only; it does not keep the app or camera connection alive.
-- When the camera turns off or is unavailable, active transfer stops and the app releases the active connection resources. iOS controls when background work can run.
+- Alpha GPS uses Core Location's system-supported background location mechanisms. When iOS allows background location delivery, the system location indicator is the user-visible signal that location access is active.
+- Alpha GPS no longer uses a custom Live Activity or Dynamic Island status display. Those surfaces can outlive the app process and are not a reliable signal that the app is still running or that the camera is receiving location.
+- The meaningful transfer status is the camera connection and the app's recent Bluetooth write result. Use the camera status and in-app Logs screen to confirm that location packets are reaching the camera.
+- When the camera turns off or is unavailable, active transfer stops and the app releases the active connection resources. iOS controls when background work can run. If the user force quits the app, iOS does not guarantee continued background execution; reopen Alpha GPS to resume service.
 - Review the in-app **Logs** screen when troubleshooting. Logs remain on the device; include only relevant, reviewed details when opening an issue.
 
 ## It doesn't work!

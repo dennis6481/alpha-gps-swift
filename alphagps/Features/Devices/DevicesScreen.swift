@@ -187,8 +187,11 @@ private struct DeviceCard: View {
         if device.statusText == "Connection failed" {
             return .red
         }
-        if device.statusText == "Waiting for camera" {
+        if device.statusText == "Waiting for camera" || device.statusText == "Waiting for location fix" {
             return .blue
+        }
+        if device.statusText == "Location permission unavailable" {
+            return .red
         }
         return Color.gray.opacity(0.35)
     }
@@ -203,8 +206,11 @@ private struct DeviceCard: View {
         if device.statusText == "Connection failed" {
             return .red
         }
-        if device.statusText == "Waiting for camera" {
+        if device.statusText == "Waiting for camera" || device.statusText == "Waiting for location fix" {
             return .blue
+        }
+        if device.statusText == "Location permission unavailable" {
+            return .red
         }
         return .secondary
     }

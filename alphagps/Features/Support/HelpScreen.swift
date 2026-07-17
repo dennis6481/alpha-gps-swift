@@ -32,8 +32,8 @@ struct HelpScreen: View {
             "Bluetooth is required to discover and communicate with the camera. Location is required to transmit GPS coordinates."
         ),
         (
-            "How do I improve GPS accuracy?",
-            "Enable Precise Location in iOS Settings and keep the phone where it has a clear GPS signal."
+            "How do I know background GPS is active?",
+            "iOS shows its own location indicator while Alpha GPS is allowed to receive background location. In the app, use the camera status and recent log entries to confirm coordinates are reaching the camera."
         )
     ]
 

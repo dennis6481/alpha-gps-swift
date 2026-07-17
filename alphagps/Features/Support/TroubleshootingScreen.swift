@@ -34,10 +34,12 @@ struct TroubleshootingScreen: View {
             ]
         ),
         (
-            "GPS accuracy",
+            "Background location and camera status",
             [
                 "iPhone Settings → Privacy & Security → Location Services → Alpha GPS → Precise Location → On.",
-                "Keep the phone somewhere it can keep a good GPS fix while shooting."
+                "Use the iOS location indicator to confirm background location access is active.",
+                "Use the camera status or Logs screen to confirm recent location writes reached the camera.",
+                "If you force quit Alpha GPS, reopen the app before expecting location transfer to resume."
             ]
         )
     ]

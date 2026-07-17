@@ -6,22 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		B5AE7843300900710092B807 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B5AE7842300900710092B807 /* WidgetKit.framework */; };
-		B5AE7845300900710092B807 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B5AE7844300900710092B807 /* SwiftUI.framework */; };
-		B5AE7856300900730092B807 /* alphagps-widgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B5AE7841300900710092B807 /* alphagps-widgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-/* End PBXBuildFile section */
-
-/* Begin PBXContainerItemProxy section */
-		B5AE7854300900730092B807 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2BE082C42F6824510077F638 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = B5AE7840300900710092B807;
-			remoteInfo = "alphagps-widgetExtension";
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXCopyFilesBuildPhase section */
 		B5AE785B300900730092B807 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -29,7 +13,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				B5AE7856300900730092B807 /* alphagps-widgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -38,7 +21,6 @@
 
 /* Begin PBXFileReference section */
 		2BE082CC2F6824510077F638 /* alphagps.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = alphagps.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B5AE7841300900710092B807 /* alphagps-widgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "alphagps-widgetExtension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B5AE7842300900710092B807 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		B5AE7844300900710092B807 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
@@ -51,13 +33,6 @@
 			);
 			target = 2BE082CB2F6824510077F638 /* alphagps */;
 		};
-		B5AE785A300900730092B807 /* Exceptions for "alphagps-widget" folder in "alphagps-widgetExtension" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = B5AE7840300900710092B807 /* alphagps-widgetExtension */;
-		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -69,14 +44,6 @@
 			path = alphagps;
 			sourceTree = "<group>";
 		};
-		B5AE7846300900710092B807 /* alphagps-widget */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				B5AE785A300900730092B807 /* Exceptions for "alphagps-widget" folder in "alphagps-widgetExtension" target */,
-			);
-			path = "alphagps-widget";
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -84,15 +51,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		B5AE783E300900710092B807 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				B5AE7845300900710092B807 /* SwiftUI.framework in Frameworks */,
-				B5AE7843300900710092B807 /* WidgetKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,7 +70,6 @@
 			isa = PBXGroup;
 			children = (
 				2BE082CE2F6824510077F638 /* alphagps */,
-				B5AE7846300900710092B807 /* alphagps-widget */,
 				2B2597FA2F7146300006B4E3 /* Frameworks */,
 				2BE082CD2F6824510077F638 /* Products */,
 			);
@@ -122,7 +79,6 @@
 			isa = PBXGroup;
 			children = (
 				2BE082CC2F6824510077F638 /* alphagps.app */,
-				B5AE7841300900710092B807 /* alphagps-widgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -142,7 +98,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				B5AE7855300900730092B807 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				2BE082CE2F6824510077F638 /* alphagps */,
@@ -153,28 +108,6 @@
 			productName = alphagps;
 			productReference = 2BE082CC2F6824510077F638 /* alphagps.app */;
 			productType = "com.apple.product-type.application";
-		};
-		B5AE7840300900710092B807 /* alphagps-widgetExtension */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = B5AE7857300900730092B807 /* Build configuration list for PBXNativeTarget "alphagps-widgetExtension" */;
-			buildPhases = (
-				B5AE783D300900710092B807 /* Sources */,
-				B5AE783E300900710092B807 /* Frameworks */,
-				B5AE783F300900710092B807 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				B5AE7846300900710092B807 /* alphagps-widget */,
-			);
-			name = "alphagps-widgetExtension";
-			packageProductDependencies = (
-			);
-			productName = "alphagps-widgetExtension";
-			productReference = B5AE7841300900710092B807 /* alphagps-widgetExtension.appex */;
-			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -188,9 +121,6 @@
 				TargetAttributes = {
 					2BE082CB2F6824510077F638 = {
 						CreatedOnToolsVersion = 26.3;
-					};
-					B5AE7840300900710092B807 = {
-						CreatedOnToolsVersion = 27.0;
 					};
 				};
 			};
@@ -209,20 +139,12 @@
 			projectRoot = "";
 			targets = (
 				2BE082CB2F6824510077F638 /* alphagps */,
-				B5AE7840300900710092B807 /* alphagps-widgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		2BE082CA2F6824510077F638 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		B5AE783F300900710092B807 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -239,22 +161,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B5AE783D300900710092B807 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		B5AE7855300900730092B807 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = B5AE7840300900710092B807 /* alphagps-widgetExtension */;
-			targetProxy = B5AE7854300900730092B807 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		2BE082D52F6824520077F638 /* Debug */ = {
@@ -401,7 +308,6 @@
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Alpha GPS uses Bluetooth to discover and connect to your Sony camera for live geotagging and remote control.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "This app uses your location to send GPS coordinates to your connected camera, enabling automatic geotagging of your photos, even when the phone is locked. Select \"Always\" to enable geotagging in the background.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This app needs constant access to location services to send GPS coordinates to your connected camera, enabling automatic geotagging of your photos.";
-				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = NO;
@@ -451,7 +357,6 @@
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Alpha GPS uses Bluetooth to discover and connect to your Sony camera for live geotagging and remote control.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "This app uses your location to send GPS coordinates to your connected camera, enabling automatic geotagging of your photos, even when the phone is locked. Select \"Always\" to enable geotagging in the background.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This app needs constant access to location services to send GPS coordinates to your connected camera, enabling automatic geotagging of your photos.";
-				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = NO;
@@ -480,78 +385,6 @@
 			};
 			name = Release;
 		};
-		B5AE7858300900730092B807 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 6SQCAPYZW7;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "alphagps-widget/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "alphagps-widget";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rui.cameragps.alphagps-widget";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Debug;
-		};
-		B5AE7859300900730092B807 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 6SQCAPYZW7;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "alphagps-widget/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "alphagps-widget";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.rui.cameragps.alphagps-widget";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -569,15 +402,6 @@
 			buildConfigurations = (
 				2BE082D82F6824520077F638 /* Debug */,
 				2BE082D92F6824520077F638 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		B5AE7857300900730092B807 /* Build configuration list for PBXNativeTarget "alphagps-widgetExtension" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				B5AE7858300900730092B807 /* Debug */,
-				B5AE7859300900730092B807 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

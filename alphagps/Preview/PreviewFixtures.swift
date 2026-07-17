@@ -9,7 +9,7 @@ extension DeviceRow {
     static let previewConnectedDevice = DeviceRow(
         id: "preview-connected-camera",
         name: "Sony ILCE-7M4",
-        statusText: "Connected • Location active",
+        statusText: "Providing location to camera",
         isConnected: true,
         isSaved: true,
         isConnectionInProgress: false,

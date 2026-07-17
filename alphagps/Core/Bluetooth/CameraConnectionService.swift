@@ -23,6 +23,14 @@ enum CameraSessionPhase: String {
     case error
 }
 
+private enum LocationTrackingState: Equatable {
+    case stopped
+    case requestingAuthorization
+    case active
+    case unavailable(String)
+    case failed(String)
+}
+
 private enum GattOperationKind: CustomStringConvertible {
     case discoverServices
     case read(CBUUID)
@@ -92,6 +100,9 @@ private final class CameraSession {
     var remoteProbeTask: Task<Void, Never>?
     var shutterSequenceTask: Task<Void, Never>?
     var backgroundIdleDisconnectTask: Task<Void, Never>?
+    var lastLocationSendAttemptAt: Date?
+    var lastLocationWriteSuccessAt: Date?
+    var lastLocationWriteFailureAt: Date?
 
     init(identifier: String, peripheral: CBPeripheral) {
         self.identifier = identifier.uppercased()
@@ -131,7 +142,10 @@ final class CameraConnectionService: NSObject, ObservableObject {
     private var isForeground = true
     private var latestLocation: CLLocation?
     private var hasSessionLocation = false
-    private var locationTimer: Timer?
+    private var locationTrackingState: LocationTrackingState = .stopped
+    private var locationUpdatesTask: Task<Void, Never>?
+    private var backgroundActivitySession: CLBackgroundActivitySession?
+    private var latestLocationReceivedAt: Date?
     private var nextAutoConnectAttemptAt: [String: Date] = [:]
     private let backgroundIdleDisconnectDelay: TimeInterval = 15
     private let handshakeFailureReconnectCooldown: TimeInterval = 45
@@ -184,6 +198,7 @@ final class CameraConnectionService: NSObject, ObservableObject {
         locationManager.desiredAccuracy = kCLLocationAccuracyBest
         locationManager.allowsBackgroundLocationUpdates = true
         locationManager.pausesLocationUpdatesAutomatically = false
+        locationManager.showsBackgroundLocationIndicator = true
         logs = logStore.lines
         logCancellable = logStore.$lines.sink { [weak self] lines in
             Task { @MainActor in
@@ -801,7 +816,7 @@ final class CameraConnectionService: NSObject, ObservableObject {
                 isConnected: ready,
                 isSaved: record != nil,
                 isConnectionInProgress: isConnectionInProgress(session?.phase),
-                isTransmissionActive: ready && locationTimer != nil,
+                isTransmissionActive: ready && hasRecentLocationWriteSuccess(session),
                 isRemoteFeatureActive: session?.remoteFeatureActive == true
             )
         }
@@ -826,10 +841,37 @@ final class CameraConnectionService: NSObject, ObservableObject {
         case .readingConfig, .enablingGps, .lockingGps, .syncingTime:
             return "Preparing location link..."
         case .transmitting:
-            return session.remoteFeatureActive ? "Connected • Location active" : "Connected"
+            return transmittingStatusText(for: session)
         case .error:
             return "Connection failed"
         }
+    }
+
+    private func transmittingStatusText(for session: CameraSession) -> String {
+        switch locationTrackingState {
+        case .stopped:
+            return "Camera connected"
+        case .requestingAuthorization:
+            return "Waiting for location permission"
+        case .active:
+            if hasRecentLocationWriteSuccess(session) {
+                return "Providing location to camera"
+            }
+            if latestLocation == nil {
+                return "Waiting for location fix"
+            }
+            if session.lastLocationSendAttemptAt != nil {
+                return "Sending location to camera"
+            }
+            return "Camera connected"
+        case .unavailable(let reason), .failed(let reason):
+            return reason
+        }
+    }
+
+    private func hasRecentLocationWriteSuccess(_ session: CameraSession?) -> Bool {
+        guard let successAt = session?.lastLocationWriteSuccessAt else { return false }
+        return Date().timeIntervalSince(successAt) <= SonyBluetoothConstants.locationTransmissionFreshnessInterval
     }
 
     private func isConnectionInProgress(_ phase: CameraSessionPhase?) -> Bool {
@@ -885,28 +927,85 @@ final class CameraConnectionService: NSObject, ObservableObject {
 
     private func startLocationUpdatesIfNeeded() {
         guard settings.isAppEnabled, !readySessions().isEmpty else { return }
-        if locationManager.authorizationStatus == .notDetermined {
+
+        switch locationManager.authorizationStatus {
+        case .notDetermined:
+            locationTrackingState = .requestingAuthorization
             locationManager.requestAlwaysAuthorization()
+            refreshDevices()
+            return
+        case .authorizedAlways, .authorizedWhenInUse:
+            break
+        case .denied, .restricted:
+            locationTrackingState = .unavailable("Location permission unavailable")
+            logStore.warning("Location updates unavailable authorization=\(locationManager.authorizationStatus.rawValue)")
+            refreshDevices()
+            return
+        @unknown default:
+            locationTrackingState = .unavailable("Unknown location authorization")
+            refreshDevices()
+            return
         }
+
         latestLocation = latestLocation?.timestamp.timeIntervalSinceNow.magnitude ?? .infinity <= SonyBluetoothConstants.maxImmediateFixAge ? latestLocation : nil
-        locationManager.startUpdatingLocation()
-        if locationTimer == nil {
-            locationTimer = Timer.scheduledTimer(withTimeInterval: SonyBluetoothConstants.locationUpdateInterval, repeats: true) { [weak self] _ in
-                Task { @MainActor [weak self] in
-                    self?.sendLocationToReadySessions()
-                }
-            }
-            logStore.info("Starting location transmission")
+
+        if backgroundActivitySession == nil {
+            backgroundActivitySession = CLBackgroundActivitySession()
+            logStore.info("Core Location background activity session started")
         }
+
+        guard locationUpdatesTask == nil else {
+            locationTrackingState = .active
+            refreshDevices()
+            return
+        }
+
+        locationTrackingState = .active
+        locationUpdatesTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            do {
+                let updates = CLLocationUpdate.liveUpdates()
+                for try await update in updates {
+                    guard !Task.isCancelled else { break }
+                    if let location = update.location {
+                        handleLocationUpdate(location)
+                    }
+                }
+            } catch {
+                guard !Task.isCancelled else { return }
+                locationTrackingState = .failed(error.localizedDescription)
+                logStore.warning("Location live updates failed: \(error.localizedDescription)")
+                refreshDevices()
+            }
+        }
+        logStore.info("Starting live location updates")
         refreshDevices()
     }
 
     private func stopLocationUpdates() {
-        locationManager.stopUpdatingLocation()
-        locationTimer?.invalidate()
-        locationTimer = nil
+        locationUpdatesTask?.cancel()
+        locationUpdatesTask = nil
+        backgroundActivitySession?.invalidate()
+        backgroundActivitySession = nil
         hasSessionLocation = false
-        logStore.info("Stopped location transmission")
+        locationTrackingState = .stopped
+        logStore.info("Stopped live location updates")
+        refreshDevices()
+    }
+
+    private func handleLocationUpdate(_ location: CLLocation) {
+        guard shouldAcceptLocation(location) else { return }
+        let hadLocation = latestLocation != nil
+        latestLocation = location
+        latestLocationReceivedAt = Date()
+        hasSessionLocation = true
+        logStore.debug("Location received accuracy=\(Int(location.horizontalAccuracy)) timestamp=\(location.timestamp)")
+        if !hadLocation {
+            readySessions().forEach { sendLocation(location, to: $0, force: true) }
+        } else {
+            readySessions().forEach { sendLocation(location, to: $0, force: false) }
+        }
+        refreshDevices()
     }
 
     private func sendImmediateIfCached(to session: CameraSession) {
@@ -920,28 +1019,36 @@ final class CameraConnectionService: NSObject, ObservableObject {
             return
         }
         logStore.info("Sending cached location immediately age=\(Int(age))s to \(session.peripheral.name ?? session.identifier)")
-        sendLocation(location, to: session)
+        sendLocation(location, to: session, force: true)
     }
 
-    private func sendLocationToReadySessions() {
-        guard let location = latestLocation else {
-            logStore.warning("Periodic timer - no location available to send")
+    private func sendLocation(_ location: CLLocation, to session: CameraSession, force: Bool) {
+        if !force,
+           let lastAttempt = session.lastLocationSendAttemptAt,
+           Date().timeIntervalSince(lastAttempt) < SonyBluetoothConstants.locationUpdateInterval {
             return
         }
-        readySessions().forEach { sendLocation(location, to: $0) }
-    }
 
-    private func sendLocation(_ location: CLLocation, to session: CameraSession) {
+        session.lastLocationSendAttemptAt = Date()
         let packet = LocationPacketBuilder.buildLocationDataPacket(
             config: session.locationConfig,
             latitude: location.coordinate.latitude,
             longitude: location.coordinate.longitude
         )
+        logStore.debug("Location send attempt to \(session.peripheral.name ?? session.identifier) bytes=\(packet.count)")
         enqueue(identifier: session.identifier) { [weak self] in
             guard let self else { return }
             let result = await write(SonyBluetoothConstants.locationWriteUUID, value: packet, session: session)
-            logStore.debug("Location packet sent to \(session.peripheral.name ?? session.identifier) bytes=\(packet.count) result=\(result)")
-            scheduleBackgroundIdleDisconnect(for: session, reason: "location sent")
+            switch result {
+            case .success:
+                session.lastLocationWriteSuccessAt = Date()
+                logStore.debug("Location write succeeded for \(session.peripheral.name ?? session.identifier) bytes=\(packet.count)")
+            case .failure, .timeout, .notInitiated:
+                session.lastLocationWriteFailureAt = Date()
+                logStore.warning("Location write failed for \(session.peripheral.name ?? session.identifier) result=\(result)")
+            }
+            refreshDevices()
+            scheduleBackgroundIdleDisconnect(for: session, reason: "location write completed")
         }
     }
 
@@ -1221,22 +1328,25 @@ extension CameraConnectionService: CBPeripheralDelegate {
 extension CameraConnectionService: CLLocationManagerDelegate {
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         logStore.info("Location authorization changed status=\(manager.authorizationStatus.rawValue) accuracy=\(manager.accuracyAuthorization.rawValue)")
-        if manager.authorizationStatus == .authorizedAlways || manager.authorizationStatus == .authorizedWhenInUse {
+        switch manager.authorizationStatus {
+        case .authorizedAlways, .authorizedWhenInUse:
             startLocationUpdatesIfNeeded()
-        }
-    }
-
-    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        guard let location = locations.last, shouldAcceptLocation(location) else { return }
-        let hadLocation = latestLocation != nil
-        latestLocation = location
-        hasSessionLocation = true
-        if !hadLocation {
-            readySessions().forEach { sendLocation(location, to: $0) }
+        case .denied, .restricted:
+            stopLocationUpdates()
+            locationTrackingState = .unavailable("Location permission unavailable")
+            refreshDevices()
+        case .notDetermined:
+            locationTrackingState = .requestingAuthorization
+            refreshDevices()
+        @unknown default:
+            locationTrackingState = .unavailable("Unknown location authorization")
+            refreshDevices()
         }
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        locationTrackingState = .failed(error.localizedDescription)
         logStore.warning("Location update failed: \(error.localizedDescription)")
+        refreshDevices()
     }
 }

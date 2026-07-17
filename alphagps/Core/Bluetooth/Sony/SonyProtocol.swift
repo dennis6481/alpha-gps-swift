@@ -33,6 +33,7 @@ enum SonyBluetoothConstants {
     static let statusFocusAcquired = Data([0x02, 0x3F, 0x20])
 
     static let locationUpdateInterval: TimeInterval = 5
+    static let locationTransmissionFreshnessInterval: TimeInterval = 15
     static let maxImmediateFixAge: TimeInterval = 30
     static let accuracyThresholdMeters = 200.0
 }
