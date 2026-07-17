@@ -6,6 +6,16 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		B567F079300A61C70021C40E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2BE082C42F6824510077F638 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2BE082CB2F6824510077F638;
+			remoteInfo = alphagps;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXCopyFilesBuildPhase section */
 		B5AE785B300900730092B807 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -21,6 +31,7 @@
 
 /* Begin PBXFileReference section */
 		2BE082CC2F6824510077F638 /* alphagps.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = alphagps.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B567F075300A61C70021C40E /* alphagpsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = alphagpsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B5AE7842300900710092B807 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		B5AE7844300900710092B807 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
@@ -44,10 +55,22 @@
 			path = alphagps;
 			sourceTree = "<group>";
 		};
+		B567F076300A61C70021C40E /* alphagpsTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = alphagpsTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		2BE082C92F6824510077F638 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B567F072300A61C70021C40E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -70,6 +93,7 @@
 			isa = PBXGroup;
 			children = (
 				2BE082CE2F6824510077F638 /* alphagps */,
+				B567F076300A61C70021C40E /* alphagpsTests */,
 				2B2597FA2F7146300006B4E3 /* Frameworks */,
 				2BE082CD2F6824510077F638 /* Products */,
 			);
@@ -79,6 +103,7 @@
 			isa = PBXGroup;
 			children = (
 				2BE082CC2F6824510077F638 /* alphagps.app */,
+				B567F075300A61C70021C40E /* alphagpsTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -109,6 +134,29 @@
 			productReference = 2BE082CC2F6824510077F638 /* alphagps.app */;
 			productType = "com.apple.product-type.application";
 		};
+		B567F074300A61C70021C40E /* alphagpsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B567F07B300A61C70021C40E /* Build configuration list for PBXNativeTarget "alphagpsTests" */;
+			buildPhases = (
+				B567F071300A61C70021C40E /* Sources */,
+				B567F072300A61C70021C40E /* Frameworks */,
+				B567F073300A61C70021C40E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B567F07A300A61C70021C40E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B567F076300A61C70021C40E /* alphagpsTests */,
+			);
+			name = alphagpsTests;
+			packageProductDependencies = (
+			);
+			productName = alphagpsTests;
+			productReference = B567F075300A61C70021C40E /* alphagpsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -121,6 +169,10 @@
 				TargetAttributes = {
 					2BE082CB2F6824510077F638 = {
 						CreatedOnToolsVersion = 26.3;
+					};
+					B567F074300A61C70021C40E = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 2BE082CB2F6824510077F638;
 					};
 				};
 			};
@@ -139,12 +191,20 @@
 			projectRoot = "";
 			targets = (
 				2BE082CB2F6824510077F638 /* alphagps */,
+				B567F074300A61C70021C40E /* alphagpsTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		2BE082CA2F6824510077F638 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B567F073300A61C70021C40E /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -161,7 +221,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B567F071300A61C70021C40E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B567F07A300A61C70021C40E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2BE082CB2F6824510077F638 /* alphagps */;
+			targetProxy = B567F079300A61C70021C40E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		2BE082D52F6824520077F638 /* Debug */ = {
@@ -385,6 +460,50 @@
 			};
 			name = Release;
 		};
+		B567F07C300A61C70021C40E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6SQCAPYZW7;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rui.alphagpsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/alphagps.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/alphagps";
+			};
+			name = Debug;
+		};
+		B567F07D300A61C70021C40E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6SQCAPYZW7;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rui.alphagpsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/alphagps.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/alphagps";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -402,6 +521,15 @@
 			buildConfigurations = (
 				2BE082D82F6824520077F638 /* Debug */,
 				2BE082D92F6824520077F638 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B567F07B300A61C70021C40E /* Build configuration list for PBXNativeTarget "alphagpsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B567F07C300A61C70021C40E /* Debug */,
+				B567F07D300A61C70021C40E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -178,41 +178,31 @@ private struct DeviceCard: View {
     }
 
     private var statusColor: Color {
-        if device.isTransmissionActive {
+        switch device.transferState {
+        case .providingLocation:
             return .green
-        }
-        if device.isConnectionInProgress {
+        case .connecting, .discoveringServices, .preparingLocationLink, .waitingForLocationPermission, .sendingLocation:
             return .orange
-        }
-        if device.statusText == "Connection failed" {
-            return .red
-        }
-        if device.statusText == "Waiting for camera" || device.statusText == "Waiting for location fix" {
+        case .waitingForCamera, .waitingForLocationFix, .cameraConnected:
             return .blue
-        }
-        if device.statusText == "Location permission unavailable" {
+        case .locationUnavailable, .connectionFailed:
             return .red
+        case .tapToConnect:
+            return Color.gray.opacity(0.35)
         }
-        return Color.gray.opacity(0.35)
     }
 
     private var statusTextColor: Color {
-        if device.isConnected {
-            return .blue
-        }
-        if device.isConnectionInProgress {
+        switch device.transferState {
+        case .connecting, .discoveringServices, .preparingLocationLink, .waitingForLocationPermission, .sendingLocation:
             return .orange
-        }
-        if device.statusText == "Connection failed" {
-            return .red
-        }
-        if device.statusText == "Waiting for camera" || device.statusText == "Waiting for location fix" {
+        case .cameraConnected, .waitingForCamera, .waitingForLocationFix, .providingLocation:
             return .blue
-        }
-        if device.statusText == "Location permission unavailable" {
+        case .locationUnavailable, .connectionFailed:
             return .red
+        case .tapToConnect:
+            return .secondary
         }
-        return .secondary
     }
 }
 

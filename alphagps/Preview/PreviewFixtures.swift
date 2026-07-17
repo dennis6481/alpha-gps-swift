@@ -9,22 +9,16 @@ extension DeviceRow {
     static let previewConnectedDevice = DeviceRow(
         id: "preview-connected-camera",
         name: "Sony ILCE-7M4",
-        statusText: "Providing location to camera",
-        isConnected: true,
+        transferState: .providingLocation,
         isSaved: true,
-        isConnectionInProgress: false,
-        isTransmissionActive: true,
         isRemoteFeatureActive: true
     )
 
     static let previewNearbyDevice = DeviceRow(
         id: "preview-nearby-camera",
         name: "Sony ZV-E10",
-        statusText: "Tap to connect",
-        isConnected: false,
+        transferState: .tapToConnect,
         isSaved: false,
-        isConnectionInProgress: false,
-        isTransmissionActive: false,
         isRemoteFeatureActive: false
     )
 }

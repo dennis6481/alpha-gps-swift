@@ -6,34 +6,97 @@
 //
 
 import Combine
+import Observation
+
+enum DeviceTransferState: Hashable {
+    case tapToConnect
+    case waitingForCamera
+    case connecting
+    case discoveringServices
+    case preparingLocationLink
+    case cameraConnected
+    case waitingForLocationPermission
+    case waitingForLocationFix
+    case sendingLocation
+    case providingLocation
+    case locationUnavailable(String)
+    case connectionFailed
+
+    var statusText: String {
+        switch self {
+        case .tapToConnect:
+            return "Tap to connect"
+        case .waitingForCamera:
+            return "Waiting for camera"
+        case .connecting:
+            return "Connecting..."
+        case .discoveringServices:
+            return "Discovering services..."
+        case .preparingLocationLink:
+            return "Preparing location link..."
+        case .cameraConnected:
+            return "Camera connected"
+        case .waitingForLocationPermission:
+            return "Waiting for location permission"
+        case .waitingForLocationFix:
+            return "Waiting for location fix"
+        case .sendingLocation:
+            return "Sending location to camera"
+        case .providingLocation:
+            return "Providing location to camera"
+        case .locationUnavailable(let reason):
+            return reason
+        case .connectionFailed:
+            return "Connection failed"
+        }
+    }
+
+    var isConnected: Bool {
+        switch self {
+        case .cameraConnected, .waitingForLocationPermission, .waitingForLocationFix, .sendingLocation, .providingLocation, .locationUnavailable:
+            return true
+        case .tapToConnect, .waitingForCamera, .connecting, .discoveringServices, .preparingLocationLink, .connectionFailed:
+            return false
+        }
+    }
+
+    var isConnectionInProgress: Bool {
+        switch self {
+        case .connecting, .discoveringServices, .preparingLocationLink:
+            return true
+        case .tapToConnect, .waitingForCamera, .cameraConnected, .waitingForLocationPermission, .waitingForLocationFix, .sendingLocation, .providingLocation, .locationUnavailable, .connectionFailed:
+            return false
+        }
+    }
+
+    var isTransmissionActive: Bool {
+        self == .providingLocation
+    }
+}
 
 struct DeviceRow: Identifiable, Hashable {
     let id: String
     let name: String
-    let statusText: String
-    let isConnected: Bool
+    let transferState: DeviceTransferState
     let isSaved: Bool
-    let isConnectionInProgress: Bool
-    let isTransmissionActive: Bool
     let isRemoteFeatureActive: Bool
+
+    var statusText: String { transferState.statusText }
+    var isConnected: Bool { transferState.isConnected }
+    var isConnectionInProgress: Bool { transferState.isConnectionInProgress }
+    var isTransmissionActive: Bool { transferState.isTransmissionActive }
 
     init(
         id: String,
         name: String,
-        statusText: String,
-        isConnected: Bool,
+        transferState: DeviceTransferState,
         isSaved: Bool,
-        isConnectionInProgress: Bool,
-        isTransmissionActive: Bool,
         isRemoteFeatureActive: Bool
     ) {
         self.id = id
         self.name = name
-        self.statusText = statusText
-        self.isConnected = isConnected
+        self.transferState = transferState
         self.isSaved = isSaved
-        self.isConnectionInProgress = isConnectionInProgress
-        self.isTransmissionActive = isTransmissionActive
         self.isRemoteFeatureActive = isRemoteFeatureActive
     }
 }
@@ -58,15 +121,17 @@ struct SettingsState {
 }
 
 @MainActor
-final class AlphaGPSAppModel: ObservableObject {
-    @Published var devices: [DeviceRow] = []
-    @Published var logs: [String] = []
-    @Published var settings: SettingsState
-    @Published var showWelcome: Bool
-    @Published var pairingFailedDeviceName: String?
-    @Published var showPreciseLocationAlert = false
+@Observable
+final class AlphaGPSAppModel {
+    var devices: [DeviceRow] = []
+    var logs: [String] = []
+    var settings: SettingsState
+    var showWelcome: Bool
+    var pairingFailedDeviceName: String?
+    var showPreciseLocationAlert = false
 
-    private let service = CameraConnectionService.shared
+    @ObservationIgnored private let service = CameraConnectionService.shared
+    @ObservationIgnored private var cancellables: Set<AnyCancellable> = []
 
     init() {
         service.ensureInitialized()
@@ -128,11 +193,40 @@ final class AlphaGPSAppModel: ObservableObject {
     }
 
     private func bindService() {
-        service.$devices.assign(to: &$devices)
-        service.$logs.assign(to: &$logs)
-        service.$settings.assign(to: &$settings)
-        service.$showWelcome.assign(to: &$showWelcome)
-        service.$pairingFailedDeviceName.assign(to: &$pairingFailedDeviceName)
-        service.$showPreciseLocationAlert.assign(to: &$showPreciseLocationAlert)
+        service.$devices
+            .sink { [weak self] devices in
+                self?.devices = devices
+            }
+            .store(in: &cancellables)
+
+        service.$logs
+            .sink { [weak self] logs in
+                self?.logs = logs
+            }
+            .store(in: &cancellables)
+
+        service.$settings
+            .sink { [weak self] settings in
+                self?.settings = settings
+            }
+            .store(in: &cancellables)
+
+        service.$showWelcome
+            .sink { [weak self] showWelcome in
+                self?.showWelcome = showWelcome
+            }
+            .store(in: &cancellables)
+
+        service.$pairingFailedDeviceName
+            .sink { [weak self] deviceName in
+                self?.pairingFailedDeviceName = deviceName
+            }
+            .store(in: &cancellables)
+
+        service.$showPreciseLocationAlert
+            .sink { [weak self] showAlert in
+                self?.showPreciseLocationAlert = showAlert
+            }
+            .store(in: &cancellables)
     }
 }

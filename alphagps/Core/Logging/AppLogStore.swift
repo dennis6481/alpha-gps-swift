@@ -14,6 +14,8 @@ final class AppLogStore: ObservableObject {
 
     @Published private(set) var lines: [String] = []
 
+    private static let timestampFormatter = ISO8601DateFormatter()
+
     private let maxLines = 500
     private let fileURL: URL
 
@@ -48,8 +50,7 @@ final class AppLogStore: ObservableObject {
     }
 
     private func append(level: String, _ message: String) {
-        let formatter = ISO8601DateFormatter()
-        let line = "\(level) \(formatter.string(from: Date())) \(message)"
+        let line = "\(level) \(Self.timestampFormatter.string(from: Date())) \(message)"
         print("AlphaGPS \(line)")
         lines.append(line)
         if lines.count > maxLines {

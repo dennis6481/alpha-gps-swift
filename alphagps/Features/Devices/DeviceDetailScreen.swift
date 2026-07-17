@@ -5,15 +5,16 @@
 //  Created by Rui Ma on 16/07/2026.
 //
 
-import Combine
+import Observation
 import SwiftUI
 
 @MainActor
-final class DeviceDetailModel: ObservableObject {
-    @Published var state = DeviceDetailState()
+@Observable
+final class DeviceDetailModel {
+    var state = DeviceDetailState()
 
     let device: DeviceRow
-    private let service = CameraConnectionService.shared
+    @ObservationIgnored private let service = CameraConnectionService.shared
 
     init(device: DeviceRow) {
         self.device = device
@@ -41,10 +42,10 @@ final class DeviceDetailModel: ObservableObject {
 }
 
 struct DeviceDetailScreen: View {
-    @StateObject private var model: DeviceDetailModel
+    @State private var model: DeviceDetailModel
 
     init(device: DeviceRow) {
-        _model = StateObject(wrappedValue: DeviceDetailModel(device: device))
+        _model = State(wrappedValue: DeviceDetailModel(device: device))
     }
 
     var body: some View {

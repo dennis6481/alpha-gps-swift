@@ -16,7 +16,7 @@ struct RootView: View {
     }
 
     @Environment(\.scenePhase) private var scenePhase
-    @StateObject private var model = AlphaGPSAppModel()
+    @State private var model = AlphaGPSAppModel()
     @State private var selectedTab: AppTab = .cameras
     @State private var cameraPath: [Route] = []
     @State private var settingsPath: [Route] = []
