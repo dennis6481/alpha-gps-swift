@@ -41,7 +41,7 @@ As the project is open source, contributions are welcome. Check out the reposito
 - Enable Bluetooth-based location linking on the camera, turn on Bluetooth on the iPhone, and grant the requested permissions.
 - Complete onboarding, then place the camera in pairing mode if it has not been paired before.
 - Select the camera from **Nearby Cameras**. Once the connection and camera handshake complete, it is saved and location transfer begins.
-- Alpha GPS uses Core Location's system-supported background location mechanisms. When iOS allows background location delivery, the system location indicator is the user-visible signal that location access is active.
+- Alpha GPS uses Core Location's system-supported background location mechanisms. It starts location access after a camera connection has completed the GPS transfer handshake. When iOS allows background location delivery, the system location indicator is the user-visible signal that location access is active.
 - Alpha GPS no longer uses a custom Live Activity or Dynamic Island status display. Those surfaces can outlive the app process and are not a reliable signal that the app is still running or that the camera is receiving location.
 - The meaningful transfer status is the camera connection and the app's recent Bluetooth write result. Use the camera status and in-app Logs screen to confirm that location packets are reaching the camera.
 - When the camera turns off or is unavailable, active transfer stops and the app releases the active connection resources. iOS controls when background work can run. If the user force quits the app, iOS does not guarantee continued background execution; reopen Alpha GPS to resume service.
@@ -52,7 +52,7 @@ As the project is open source, contributions are welcome. Check out the reposito
 For troubleshooting you can try the following steps.
 
 - Turn off the camera - wait one minute - turn it on again
-- Remove the association and try again (tap on the device on the main screen to get to this option)
+- Remove the saved camera and try again (swipe left on a saved camera, tap **Delete**, then confirm)
 - Confirm that Bluetooth and location permissions are still granted in iOS Settings
 - Confirm that Precise Location is enabled if geotag accuracy seems off
 

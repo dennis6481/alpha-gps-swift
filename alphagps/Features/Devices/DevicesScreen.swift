@@ -17,7 +17,8 @@ struct DevicesScreen: View {
     let onDelete: (DeviceRow) -> Void
 
     @State private var deviceToPair: DeviceRow?
-    @State private var deviceToDelete: DeviceRow?
+    @State private var showingDeleteAlert = false
+    @State private var pendingDeleteDevice: DeviceRow?
 
     private var savedDevices: [DeviceRow] { devices.filter(\.isSaved) }
     private var nearbyDevices: [DeviceRow] { devices.filter { !$0.isSaved } }
@@ -51,39 +52,48 @@ struct DevicesScreen: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(24)
             } else {
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 12) {
-                        if !savedDevices.isEmpty {
-                            DeviceSectionTitle("Saved Devices")
-
+                List {
+                    if !savedDevices.isEmpty {
+                        Section {
                             ForEach(savedDevices) { device in
                                 DeviceCard(device: device, onTap: {
                                     handleTap(on: device)
                                 })
-                                .contextMenu {
-                                    Button(role: .destructive) {
-                                        deviceToDelete = device
+                                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                    Button {
+                                        requestDelete(device)
                                     } label: {
                                         Label("Delete", systemImage: "trash")
                                     }
+                                    .tint(.red)
+                                    .labelStyle(.iconOnly)
                                 }
+                                .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                                .listRowSeparator(.hidden)
+                                .listRowBackground(Color.clear)
                             }
+                        } header: {
+                            DeviceSectionTitle("Saved Devices")
                         }
+                    }
 
-                        if !nearbyDevices.isEmpty {
-                            DeviceSectionTitle("Nearby Cameras")
-                                .padding(.top, savedDevices.isEmpty ? 0 : 12)
-
+                    if !nearbyDevices.isEmpty {
+                        Section {
                             ForEach(nearbyDevices) { device in
                                 DeviceCard(device: device, onTap: {
                                     handleTap(on: device)
                                 })
+                                .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                                .listRowSeparator(.hidden)
+                                .listRowBackground(Color.clear)
                             }
+                        } header: {
+                            DeviceSectionTitle("Nearby Cameras")
                         }
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
                 }
+                .listStyle(.plain)
+                .scrollContentBackground(.hidden)
             }
         }
         .navigationTitle("My Cameras")
@@ -101,20 +111,26 @@ struct DevicesScreen: View {
         } message: { device in
             Text("Put \(device.name) into Bluetooth pairing mode, then continue.")
         }
-        .alert("Delete device", isPresented: Binding(
-            get: { deviceToDelete != nil },
-            set: { if !$0 { deviceToDelete = nil } }
-        ), presenting: deviceToDelete) { device in
+        .alert("Delete device", isPresented: $showingDeleteAlert) {
             Button("Delete", role: .destructive) {
-                onDelete(device)
-                deviceToDelete = nil
+                if let device = pendingDeleteDevice {
+                    onDelete(device)
+                }
+                pendingDeleteDevice = nil
             }
             Button("Cancel", role: .cancel) {
-                deviceToDelete = nil
+                pendingDeleteDevice = nil
             }
-        } message: { device in
-            Text("Remove \(device.name) from saved devices and disconnect it?")
+        } message: {
+            Text(deleteConfirmationMessage)
         }
+    }
+
+    private var deleteConfirmationMessage: String {
+        guard let device = pendingDeleteDevice else {
+            return "Remove this camera from saved devices and disconnect it?"
+        }
+        return "Remove \(device.name) from saved devices and disconnect it?"
     }
 
     private func handleTap(on device: DeviceRow) {
@@ -126,6 +142,11 @@ struct DevicesScreen: View {
         } else {
             deviceToPair = device
         }
+    }
+
+    private func requestDelete(_ device: DeviceRow) {
+        pendingDeleteDevice = device
+        showingDeleteAlert = true
     }
 }
 

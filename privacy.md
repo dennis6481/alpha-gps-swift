@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 2026-07-16
+Last updated: 2026-07-17
 
 This policy applies to the Alpha GPS iOS app built from this repository.
 

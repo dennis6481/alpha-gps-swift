@@ -29,7 +29,7 @@ struct HelpScreen: View {
         ),
         (
             "Why does the app ask for permissions?",
-            "Bluetooth is required to discover and communicate with the camera. Location is required to transmit GPS coordinates."
+            "Bluetooth is required to discover and communicate with the camera. Location is requested when a camera is ready to receive GPS coordinates."
         ),
         (
             "How do I know background GPS is active?",

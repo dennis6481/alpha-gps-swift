@@ -30,7 +30,7 @@ struct TroubleshootingScreen: View {
             "Remote control",
             [
                 "Enable the camera's Bluetooth remote-control setting.",
-                "Open the device detail page in Alpha GPS and turn on remote control if you want app-triggered shutter actions."
+                "If Alpha GPS shows a remote-control option for your camera, keep it off unless you need app-triggered shutter actions."
             ]
         ),
         (
